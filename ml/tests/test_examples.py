@@ -82,3 +82,18 @@ def test_decision_before_view_is_rejected(tmp_path):
     make_raw(raw, views=[('a', 1, 1000)], decisions=[('a', 1, 'send_supervisor', 900, 'confirmed', 'AP318')])
     results, _, _ = build(raw)
     assert dict((n, v) for n, v, _ in results)['decision before its view'] == 1
+
+
+def test_test_window_never_enters_development_examples(tmp_path):
+    from leadml.config import TEST_START_MS
+
+    raw = tmp_path / 'raw.sqlite'
+    t = TEST_START_MS
+    make_raw(
+        raw,
+        views=[('a', 1, t - 1), ('a', 2, t), ('a', 3, t + 30 * 86_400_000)],  # last ms before, first ms of, after the window
+        decisions=[('a', lead, 'send_supervisor', t + 60_000, 'confirmed', 'AP318') for lead in (1, 2)]
+        + [('a', 3, 'do_not_send', t + 31 * 86_400_000, 'confirmed', 'dup')],
+    )
+    _, _, rows = build(raw)
+    assert [r[0] for r in rows] == [1]  # decided inside the window, but opened before it: development

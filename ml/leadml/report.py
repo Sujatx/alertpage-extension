@@ -25,7 +25,7 @@ from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
 from leadml.config import REGISTRY_FILE, REPO_ROOT, REPORT_DIR, RUNS_DIR, VALIDATION_START  # noqa: E402
-from leadml.registry import load_registry  # noqa: E402
+from leadml.registry import load_registry, role  # noqa: E402
 
 # Earthy hues on the dark surface: teal, ochre, sage, dusty rose, terracotta. Checked with the dataviz
 # validate_palette.js (dark, surface #191919, all pairs): all >= 3:1 contrast and >= 15 normal-vision
@@ -580,6 +580,28 @@ def table_candidates(registry: dict, runs: list[dict]) -> str:
     )
 
 
+def table_benchmarks(registry: dict) -> str:
+    rows = []
+    for bid, b in registry['benchmarks'].items():
+        if role(b) == 'test':
+            w = b['definition']['window_utc']
+            data = f'Leads first opened from {w["start"][:10]} up to {w["end_exclusive"][:10]} (exclusive), UTC'
+            status = (
+                f'Definition frozen {b["defined"]}; data pending; not evaluated' if b['status'] == 'defined' else 'Frozen; not evaluated'
+            )
+            rows.append(
+                f'<tr><td class="mono">{escape(bid)}</td><td>Held-out test</td><td>{escape(data)}</td><td>{escape(status)}</td></tr>'
+            )
+        else:
+            data = f'{b["snapshot"]}, examples digest {b["examples_digest"]}'
+            rows.append(
+                f'<tr><td class="mono">{escape(bid)}</td><td>Development</td><td>{escape(data)}</td><td>Every result in this report</td></tr>'
+            )
+    return (
+        f'<table><thead><tr><th>Benchmark</th><th>Role</th><th>Data</th><th>Status</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+    )
+
+
 def table_runs(runs: list[dict], current: list[dict]) -> str:
     rows = []
     for r in reversed(runs):
@@ -657,6 +679,9 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR, registry
     runs = load_runs(runs_dir)
     current = same_data(current_runs(runs))
     registry = load_registry(registry_file)
+    test_digests = {b['data']['examples_digest'] for b in registry['benchmarks'].values() if role(b) == 'test' and b['data']}
+    if any(r['examples_digest'] in test_digests for r in runs):
+        raise SystemExit('a run on the held-out test benchmark is in ml/runs: the development report never shows test results')
     styles = model_styles(runs)
     for c in registry['candidates']:
         LABELS[c['id']] = c['name']
@@ -715,7 +740,13 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR, registry
         figure('Learning curve', fig_learning_curve(by_kind['learning_curve'], styles))
     if 'ablation' in by_kind:
         figure('Ablation', fig_ablation(by_kind['ablation']))
-    section('Candidates and run history')
+    section('Candidates, benchmarks and run history')
+    table(
+        'Benchmarks',
+        table_benchmarks(registry),
+        'Development benchmarks hold slices A and B and every result above. The held-out test benchmark is defined in advance '
+        'and evaluated only once, on a frozen release candidate; this report never reads its data.',
+    )
     if registry['candidates']:
         table(
             'Argus candidates',
@@ -735,8 +766,8 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR, registry
     digest = current[0]['examples_digest']
     snapshot = current[0]['snapshot']
     n_examples = max((res['n'] for r in current for res in r['results'] if res['split'] == 'train'), default=0)
-    benchmark = next((b for b, v in registry['benchmarks'].items() if v['examples_digest'] == current[0]['examples_digest']), None)
-    benchmark_line = f'<br>Benchmark <code>{escape(benchmark)}</code>' if benchmark else ''
+    benchmark = next((b for b, v in registry['benchmarks'].items() if v.get('examples_digest') == current[0]['examples_digest']), None)
+    benchmark_line = f'<br>Development benchmark <code>{escape(benchmark)}</code>, slices A and B' if benchmark else ''
     candidate_lines = ''.join(
         f'<br>{escape(c["name"])}: the {escape(display_name(c["model_id"]))} model, {escape(c["recipe"])}'
         for c in registry['candidates']

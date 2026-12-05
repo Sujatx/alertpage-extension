@@ -1,11 +1,51 @@
 {
-  "family": {"id": "argus", "name": "Argus"},
+  "family": {
+    "id": "argus",
+    "name": "Argus"
+  },
   "benchmarks": {
     "bench-2026-12-05": {
       "snapshot": "apc_core-2026-12-05.sqlite",
       "snapshot_sha256": "ff2060dfdb7e74f6dfb846955152a1af966408471e0957d2c7205f033ca96564",
       "examples_digest": "2011e9767ba8a4a4",
-      "split": {"validation_start": "2026-12-01", "slice_a_start": "2026-11-25"}
+      "split": {
+        "validation_start": "2026-12-01",
+        "slice_a_start": "2026-11-25"
+      }
+    },
+    "test-2026-12-06-16": {
+      "role": "test",
+      "status": "defined",
+      "defined": "2026-12-05",
+      "defined_after_commit": "4af7d0b",
+      "definition": {
+        "window_utc": {
+          "start": "2026-12-06T00:00:00Z",
+          "end_exclusive": "2026-12-17T00:00:00Z"
+        },
+        "time_field": "predicted_at = occurred_at (client clock, epoch ms UTC) of the dispatcher's first lead_viewed of the lead",
+        "unit": "one confirmed decision per (lead, dispatcher), joined to that dispatcher's first lead_viewed",
+        "lead_inclusion": "a lead is test only if its earliest lead_viewed by any dispatcher is inside the window; leads first opened before it are development or excluded",
+        "label": "1 if action = send_supervisor, else 0 (mark_as_duplicate and do_not_send are both noise)",
+        "label_status": "confirmed",
+        "exclusions": [
+          "decisions not confirmed at export",
+          "internal note 'test' (trimmed, case-insensitive)",
+          "decisions without a lead_viewed by the same dispatcher",
+          "examples whose lead snapshot content is missing"
+        ],
+        "prediction_time": "the first lead_viewed; inputs only from events that occurred before it",
+        "export_not_before": "2026-12-22T00:00:00Z",
+        "export_basis": "measured on apc_core-2026-12-05: lead_viewed uploads up to 23.9 h late; confirmations up to 114 h after submit (p99 112 h, likely the reconcile backlog before the nightly drain)",
+        "record_at_freeze": [
+          "snapshot name and sha256",
+          "examples digest",
+          "code commit",
+          "window counts: examples, Send Supervisor, pending or unconfirmed, leads opened on both sides of the start, exact repeats of development text"
+        ]
+      },
+      "definition_sha256": "c87479cb6780ec8f3271fffdde699d33af82be9f039518c2299bb0086d2c55d6",
+      "data": null
     }
   },
   "candidates": [
@@ -17,7 +57,10 @@
       "model_id": "text+context_all",
       "benchmark": "bench-2026-12-05",
       "evidence_run": "2026-12-05T172614-003_context_features.json",
-      "slices": ["A", "B"]
+      "slices": [
+        "A",
+        "B"
+      ]
     }
   ],
   "releases": []

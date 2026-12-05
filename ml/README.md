@@ -22,6 +22,12 @@ giant of Greek myth who never stopped watching: some eyes slept while others sta
 Every candidate and release names a **benchmark**: a pinned snapshot, examples digest and split. Models are
 compared only on the same benchmark. `uv run pytest` checks the registry (`leadml/registry.py`).
 
+Development benchmarks (slices A and B) hold every result in the report. The held-out **test** benchmark
+`test-2026-12-06-16` covers leads first opened from 6 to 16 December 2026 (UTC). Its definition was frozen
+before the data existed; its data is recorded after an export on or after 22 December. Development code
+builds examples only from before 6 December, and nothing can be evaluated on the test window until a release
+candidate is frozen.
+
 ## Setup
 
 One environment for everything, managed by [uv](https://docs.astral.sh/uv/):

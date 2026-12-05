@@ -2,7 +2,8 @@
 
 Columns: decision_event_id, lead_id, dispatcher_id, view_event_id, snapshot_sha256, predicted_at,
 predicted_received_at, submitted_at, action, label. Times are epoch ms (UTC). predicted_at is the
-dispatcher's first `lead_viewed` of the lead; label is 1 for Send Supervisor, 0 for noise.
+dispatcher's first `lead_viewed` of the lead; label is 1 for Send Supervisor, 0 for noise. Only development
+examples are built: predicted_at before TEST_START (the held-out test window and everything after it stay out).
 """
 
 import hashlib
@@ -24,6 +25,7 @@ SELECT d.event_id AS decision_event_id, d.lead_id, d.dispatcher_id, v.view_event
   JOIN first_view v ON v.lead_id = d.lead_id AND v.dispatcher_id = d.dispatcher_id AND v.view_rank = 1
  WHERE d.outcome_status = :label_status
    AND lower(trim(coalesce(d.internal_notes, ''))) <> :test_note
+   AND v.occurred_at < :test_start_ms  -- held-out test window: never in development data (ADR-0019)
  ORDER BY v.occurred_at, d.event_id
 """
 

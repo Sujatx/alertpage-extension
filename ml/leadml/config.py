@@ -1,5 +1,6 @@
 """Shared constants. Change a rule here, never by copying it into an experiment."""
 
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -20,11 +21,17 @@ VALIDATION_START = '2026-12-01'  # UTC date, inclusive
 SLICE_A_START = '2026-11-25'  # slice A: train before this date, score until VALIDATION_START
 RANDOM_SEED = 0
 
+# Held-out test window (ADR-0019, registry benchmark test-2026-12-06-16): UTC dates, end exclusive.
+# Development examples stop at TEST_START, so no normal workflow can load test-window or later leads.
+TEST_START = '2026-12-06'
+TEST_END = '2026-12-17'
+
 MS_PER_SECOND = 1000
 MS_PER_MINUTE = 60_000
 MS_PER_HOUR = 3_600_000
 MS_PER_DAY = 86_400_000
 LATE_ARRIVAL_MS = MS_PER_HOUR  # soft check: events reaching the server later than this
+TEST_START_MS = int(datetime.fromisoformat(TEST_START).replace(tzinfo=UTC).timestamp()) * MS_PER_SECOND
 
 # Context features (leadml/features.py)
 CONTEXT_WINDOW_MS = MS_PER_HOUR  # "recent" = opened in the previous hour
@@ -37,4 +44,5 @@ SQL_PARAMS = {  # named parameters available to every dataset and check query
     'ms_per_second': MS_PER_SECOND,
     'ms_per_day': MS_PER_DAY,
     'late_arrival_ms': LATE_ARRIVAL_MS,
+    'test_start_ms': TEST_START_MS,
 }

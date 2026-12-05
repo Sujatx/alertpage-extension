@@ -46,3 +46,21 @@ def _frozen(path: Path):
     from datetime import UTC, datetime
 
     return datetime.strptime(path.name[:17], '%Y-%m-%dT%H%M%S').replace(tzinfo=UTC)
+
+
+def test_report_refuses_runs_on_the_test_benchmark(tmp_path):
+    import json
+
+    from leadml.registry import canonical_sha256, load_registry
+
+    registry = load_registry()
+    bench = registry['benchmarks']['test-2026-12-06-16']
+    bench['status'], bench['data'] = 'frozen', {'snapshot': 's', 'snapshot_sha256': 'h', 'examples_digest': 'd1', 'code_commit': 'c'}
+    bench['data_sha256'] = canonical_sha256(bench['data'])
+    (tmp_path / 'registry.json').write_text(json.dumps(registry), encoding='utf-8')
+    runs = tmp_path / 'runs'
+    runs.mkdir()
+    record = {'schema_version': 2, 'experiment': 'x', 'kind': 'evaluation', 'created_at': 'z', 'examples_digest': 'd1', 'results': []}
+    (runs / 'r.json').write_text(json.dumps(record), encoding='utf-8')
+    with pytest.raises(SystemExit, match='held-out test'):
+        build_report(runs, tmp_path / 'report', tmp_path / 'registry.json')

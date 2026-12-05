@@ -15,14 +15,16 @@ giant of Greek myth who never stopped watching: some eyes slept while others sta
 - **Run**: one execution of an experiment, `runs/<time>-<experiment>.json`. Runs are never renamed.
 - **Candidate**: `argus-0.N` ("Argus 0.N"), one model recipe plus the run result that is its evidence.
   The first is Argus 0.1: Text + all context (TF-IDF word 1-2-grams + 8 context features, logistic
-  regression), measured in run `2026-12-05T172614-003_context_features`.
+  regression), measured in run `2026-12-05T172614-003_context_features`. It uses the other dispatcher's
+  activity, which her browser cannot see, so it is a research result, not deployable. The deployable
+  baseline is Text + context (own activity only, same run); it is not registered yet.
 - **Release**: `argus-N.M` from 1.0 on, a trained model registered from a clean commit with its file hash.
   None exist yet.
 
 Every candidate and release names a **benchmark**: a pinned snapshot, examples digest and split. Models are
 compared only on the same benchmark. `uv run pytest` checks the registry (`leadml/registry.py`).
 
-Development benchmarks (slices A and B) hold every result in the report. The held-out **test** benchmark
+Development benchmarks (slices A and B, shown in the report as check periods 1 and 2) hold every result in the report. The held-out **test** benchmark
 `test-2026-12-06-16` covers leads first opened from 6 to 16 December 2026 (UTC). Its definition was frozen
 before the data existed; its data is recorded after an export on or after 22 December. Development code
 builds examples only from before 6 December, and nothing can be evaluated on the test window until a release
@@ -75,8 +77,8 @@ uv run pytest                                   # tests
 uv run ruff check . && uv run ruff format .     # lint and format
 ```
 
-The report is one static HTML page (inline SVG, no scripts): open it in a browser, print it to PDF, or
-publish it as a static page. Regenerating it changes only its footer.
+The report is one static HTML page (inline SVG, no scripts): a plain-language story about the deployable model,
+then an appendix with every experiment. Open it in a browser, print it to PDF, or publish it as a static page. Regenerating it changes only its footer.
 
 ## Rules
 

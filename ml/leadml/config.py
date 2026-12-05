@@ -8,6 +8,7 @@ DERIVED_SUFFIX = '.ml.sqlite'
 RUNS_DIR = REPO_ROOT / 'ml' / 'runs'  # run records: identifiers, parameters, numbers only (in git)
 PREDICTIONS_DIR = REPO_ROOT / 'captures' / 'runs'  # per-lead scores of each run: local only, never in git
 REPORT_DIR = REPO_ROOT / 'ml' / 'report'  # generated HTML report: derived, not in git
+REGISTRY_FILE = REPO_ROOT / 'ml' / 'registry.json'  # Argus candidates, releases and benchmarks (in git)
 
 # Framing (ml-pipeline.md section 1, ADR-0017)
 POSITIVE_ACTION = 'send_supervisor'  # label 1; every other action is noise (0)
@@ -16,6 +17,7 @@ TEST_NOTE = 'test'  # internal note of a dispatcher's test click, not a real dec
 
 # Chronological split of the 2026-12-05 snapshot (ml-pipeline.md section 3): earlier days train, these validate.
 VALIDATION_START = '2026-12-01'  # UTC date, inclusive
+SLICE_A_START = '2026-11-25'  # slice A: train before this date, score until VALIDATION_START
 RANDOM_SEED = 0
 
 MS_PER_SECOND = 1000

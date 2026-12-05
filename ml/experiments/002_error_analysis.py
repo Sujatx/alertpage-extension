@@ -22,7 +22,7 @@ from sklearn.pipeline import make_pipeline
 
 from leadml.build import build
 from leadml.checks import failed_checks
-from leadml.config import MS_PER_HOUR, RANDOM_SEED
+from leadml.config import MS_PER_HOUR, RANDOM_SEED, SLICE_A_START, VALIDATION_START
 from leadml.data import latest_snapshot
 from leadml.dataset import load_examples
 from leadml.split import chronological_split
@@ -38,7 +38,7 @@ HEADER_UTC_OFFSET = timedelta(
 NUMBER = re.compile(r'\b\d{3,5}\b')  # crude address-number proxy; unit and radio IDs also match
 WINDOW_MS = MS_PER_HOUR
 ADDRESS_WINDOW_MS = 6 * MS_PER_HOUR
-SLICE_A = ('2026-11-25', '2026-12-01')  # (score from, score until); train on everything before `from`
+SLICE_A = (SLICE_A_START, VALIDATION_START)  # (score from, score until); train on everything before `from`
 PARAMS = {
     'model': 'as 001: tfidf 1-2 grams min_df 2 sublinear + logistic regression C 1 balanced',
     'slices': {'A': SLICE_A, 'B': 'validation'},

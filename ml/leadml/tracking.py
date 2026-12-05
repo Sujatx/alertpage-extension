@@ -3,7 +3,8 @@
 Schema 2 (docs/architecture/ml-pipeline.md section 6): `results` holds one entry per (model, slice, split)
 from evaluate.full_result; `comparisons` holds paired differences. Records are never overwritten or
 deleted: a re-run writes a new file and names the one it replaces in `supersedes`. Per-lead scores go to
-PREDICTIONS_DIR (local only) and the record keeps the file name and hash.
+PREDICTIONS_DIR (local only) and the record keeps the file name and hash. `split` (added 2026-12-05, absent
+in earlier records) holds the split dates from config, so a run can be matched to a registry benchmark.
 """
 
 import hashlib
@@ -17,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from leadml.config import PREDICTIONS_DIR, REPO_ROOT, RUNS_DIR
+from leadml.config import PREDICTIONS_DIR, REPO_ROOT, RUNS_DIR, SLICE_A_START, VALIDATION_START
 
 SCHEMA_VERSION = 2
 
@@ -80,6 +81,7 @@ def write_run(
         'snapshot': snapshot.name,
         'snapshot_sha256': hashlib.sha256(snapshot.read_bytes()).hexdigest(),
         'examples_digest': digest,
+        'split': {'validation_start': VALIDATION_START, 'slice_a_start': SLICE_A_START},
         'git_commit': _git('rev-parse', 'HEAD'),
         'git_dirty': bool(_git('status', '--porcelain', '--', 'ml')),
         'python': sys.version.split()[0],

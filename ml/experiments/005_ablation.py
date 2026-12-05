@@ -13,7 +13,7 @@ Slices as in 003 (A trains 18-24 Nov and scores 25-30 Nov; B trains 18-30 Nov an
 
 from leadml.build import build
 from leadml.checks import failed_checks
-from leadml.config import RANDOM_SEED
+from leadml.config import RANDOM_SEED, SLICE_A_START
 from leadml.data import latest_snapshot
 from leadml.dataset import load_examples
 from leadml.evaluate import bootstrap_ap_difference, full_result
@@ -22,7 +22,6 @@ from leadml.models import LOGREG_PARAMS, TEXT_PARAMS, fit_and_score
 from leadml.split import chronological_split
 from leadml.tracking import write_run
 
-SLICE_A_START = '2026-11-25'
 FULL = 'text+context_all'
 GROUPS = {
     'text': (),

@@ -34,7 +34,7 @@ or on a local laptop.
 |---|---|---|
 | [`extension/`](extension/) | Chrome MV3 extension (load this folder unpacked) | [extension/README.md](extension/README.md) |
 | [`server/`](server/) | Cloudflare Worker `apc-ingest` + D1 `apc_core`: collector ingest, cron, check-in page | [server/README.md](server/README.md) |
-| [`ml/`](ml/) | ML research and pipeline: dataset build, experiments, run records, HTML report | [ml/README.md](ml/README.md) |
+| [`ml/`](ml/) | ML research and pipeline for the Argus models: dataset build, experiments, run records, model registry, HTML report | [ml/README.md](ml/README.md) |
 | [`tools/`](tools/) | Double-click updater for the dispatcher, release zip builder | [tools/README.md](tools/README.md) |
 | [`tests/`](tests/) | Extension `lib/` and `config/` tests (`node tests/run-tests.js`) | |
 | [`assets/`](assets/) | Icon source | |

@@ -24,7 +24,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
-from leadml.config import REPO_ROOT, REPORT_DIR, RUNS_DIR, VALIDATION_START  # noqa: E402
+from leadml.config import REGISTRY_FILE, REPO_ROOT, REPORT_DIR, RUNS_DIR, VALIDATION_START  # noqa: E402
+from leadml.registry import load_registry  # noqa: E402
 
 # Earthy hues on the dark surface: teal, ochre, sage, dusty rose, terracotta. Checked with the dataviz
 # validate_palette.js (dark, surface #191919, all pairs): all >= 3:1 contrast and >= 15 normal-vision
@@ -34,7 +35,7 @@ MARKERS = ('o', 's', '^', 'D', 'v')
 BASELINE_MODELS = {'always_noise'}  # drawn in grey: references, not candidates
 BG, INK, MUTED, GRID, BASELINE_COLOR = '#191919', '#ECE7DE', '#9C968C', '#2F2C29', '#8C8882'
 SEQUENTIAL = LinearSegmentedColormap.from_list('teal', ['#232120', PALETTE[0]])  # one hue, dark to bright
-LABELS = {  # model_id -> name shown in figures and tables
+LABELS = {  # model_id -> name shown in figures and tables; build_report adds registry candidates (argus-0.1 -> Argus 0.1)
     'always_noise': 'Always noise',
     'text': 'Text',
     'context_own': 'Own context',
@@ -142,6 +143,29 @@ def eval_results(records: list[dict]) -> dict[tuple[str, str, str], dict]:
     for record in sorted(same_data(records), key=lambda r: r['created_at']):
         for res in record['results']:
             out[res['model_id'], res['slice'], res['split']] = res
+    return out
+
+
+def with_candidates(records: list[dict], registry: dict) -> list[dict]:
+    """Show a candidate's evidence run under the candidate's id (text+context_all -> argus-0.1).
+
+    Only the registered evidence run is relabelled; the same recipe in other runs (learning curve, ablation)
+    keeps its recipe name. Returns copies: run records on disk are never changed.
+    """
+    out = []
+    for r in records:
+        if c := next((c for c in registry['candidates'] if c['evidence_run'] == r['file']), None):
+
+            def rename(m: str, c: dict = c) -> str:
+                return c['id'] if m == c['model_id'] else m
+
+            r = {
+                **r,
+                'results': [{**res, 'model_id': rename(res['model_id'])} for res in r['results']],
+                'comparisons': [{**x, 'base': rename(x['base']), 'other': rename(x['other'])} for x in r['comparisons']],
+                'params': {**r['params'], 'reference_model': rename(r['params'].get('reference_model'))},
+            }
+        out.append(r)
     return out
 
 
@@ -534,6 +558,28 @@ def table_operating_points(results: dict, model: str) -> str:
     )
 
 
+def table_candidates(registry: dict, runs: list[dict]) -> str:
+    by_file = {r['file']: r for r in runs}
+    rows = []
+    for c in registry['candidates']:
+        run = by_file.get(c['evidence_run'], {})
+        ap = {res['slice']: res for res in run.get('results', []) if res['model_id'] == c['model_id'] and res['split'] == 'eval'}
+        cells = ''.join(
+            f'<td class="nowrap">{ap[s]["average_precision"]:.3f} [{ap[s]["average_precision_ci95"][0]:.3f}, {ap[s]["average_precision_ci95"][1]:.3f}]</td>'
+            if s in ap and ap[s].get('average_precision_ci95')
+            else '<td>—</td>'
+            for s in ('A', 'B')
+        )
+        rows.append(
+            f'<tr><td>{escape(c["name"])}</td><td>{escape(c["recipe"])}</td><td class="mono">{escape(c["benchmark"])}</td>'
+            f'<td class="mono">{escape(c["evidence_run"][:-5])}</td>{cells}</tr>'
+        )
+    return (
+        '<table><thead><tr><th>Candidate</th><th>Recipe</th><th>Benchmark</th><th>Evidence run</th>'
+        f'<th>AP, slice A</th><th>AP, slice B</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+    )
+
+
 def table_runs(runs: list[dict], current: list[dict]) -> str:
     rows = []
     for r in reversed(runs):
@@ -594,7 +640,7 @@ th:first-child, td:first-child { padding-left: var(--s3); }
 thead th { font-weight: 600; color: var(--heading); background: var(--chip); }
 thead th:first-child { border-radius: 6px 0 0 6px; } thead th:last-child { border-radius: 0 6px 6px 0; }
 tbody td { border-bottom: 1px solid var(--rule); }
-table.ops td { white-space: nowrap; }
+table.ops td, td.nowrap { white-space: nowrap; }
 td.mono { font: 12px/1.45 var(--mono); color: var(--muted); }
 
 footer { margin-top: var(--s8); padding-top: var(--s5); font-size: 12.5px; line-height: 1.8; color: var(--muted); text-align: center; }
@@ -607,11 +653,16 @@ footer { margin-top: var(--s8); padding-top: var(--s5); font-size: 12.5px; line-
 """
 
 
-def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR) -> Path:
+def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR, registry_file: Path = REGISTRY_FILE) -> Path:
     runs = load_runs(runs_dir)
     current = same_data(current_runs(runs))
+    registry = load_registry(registry_file)
     styles = model_styles(runs)
-    evaluation = [r for r in current if r['kind'] == 'evaluation']
+    for c in registry['candidates']:
+        LABELS[c['id']] = c['name']
+        if c['model_id'] in styles:
+            styles[c['id']] = styles[c['model_id']]  # a candidate keeps its recipe's colour and marker
+    evaluation = with_candidates([r for r in current if r['kind'] == 'evaluation'], registry)
     results = eval_results(evaluation)
     reference = next((r['params']['reference_model'] for r in reversed(evaluation) if r['params'].get('reference_model') in styles), None)
     reference = reference or next(m for m in styles if m not in BASELINE_MODELS)
@@ -664,7 +715,14 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR) -> Path:
         figure('Learning curve', fig_learning_curve(by_kind['learning_curve'], styles))
     if 'ablation' in by_kind:
         figure('Ablation', fig_ablation(by_kind['ablation']))
-    section('Run history')
+    section('Candidates and run history')
+    if registry['candidates']:
+        table(
+            'Argus candidates',
+            table_candidates(registry, runs),
+            'Registered candidates of the Argus model family (<code>ml/registry.json</code>), with average precision and '
+            '95% bootstrap intervals from each evidence run. Candidates are compared only on the same benchmark.',
+        )
     figure('Average precision by run', fig_history(evaluation, styles))
     table(
         'Run records',
@@ -677,16 +735,23 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR) -> Path:
     digest = current[0]['examples_digest']
     snapshot = current[0]['snapshot']
     n_examples = max((res['n'] for r in current for res in r['results'] if res['split'] == 'train'), default=0)
+    benchmark = next((b for b, v in registry['benchmarks'].items() if v['examples_digest'] == current[0]['examples_digest']), None)
+    benchmark_line = f'<br>Benchmark <code>{escape(benchmark)}</code>' if benchmark else ''
+    candidate_lines = ''.join(
+        f'<br>{escape(c["name"])}: the {escape(display_name(c["model_id"]))} model, {escape(c["recipe"])}'
+        for c in registry['candidates']
+        if c['id'] in styles
+    )
     slice_lines = ''.join(f'<br>Slice {escape(k)}: {escape(v)}' for k, v in slices.items())
     html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Predicting Supervisor Escalation in Emergency Dispatch Leads</title><style>{CSS}</style></head>
 <body><main>
 <header>
-<p class="kicker">AlertPage · Experiment report</p>
+<p class="kicker">{escape(registry['family']['name'])} · Experiment report</p>
 <h1>Predicting Supervisor Escalation<br>in Emergency Dispatch Leads</h1>
 <p class="subtitle">Each model scores a lead the moment the dispatcher first opens it, using only what was known then.</p>
-<p class="meta">Snapshot <code>{escape(snapshot)}</code> · examples digest <code>{escape(digest)}</code> <br>Validation from {VALIDATION_START}{slice_lines}</p>
+<p class="meta">Snapshot <code>{escape(snapshot)}</code> · examples digest <code>{escape(digest)}</code>{benchmark_line}<br>Validation from {VALIDATION_START}{slice_lines}{candidate_lines}</p>
 </header>
 {''.join(parts)}
 <footer>Generated {datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC')} from {len(runs)} run records at commit <code>{escape(commit)}</code>

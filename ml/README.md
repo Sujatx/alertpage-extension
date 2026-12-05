@@ -5,6 +5,23 @@ leads need attention (Send Supervisor) and which are noise (Mark As Duplicate, D
 the moment a lead is first opened. Classical ML (scikit-learn), not an LLM. Everything runs on the local
 laptop: the data contains transcripts and chat and is never uploaded.
 
+The models are called **Argus** (machine id `argus`). The name comes from Argus Panoptes, the hundred-eyed
+giant of Greek myth who never stopped watching: some eyes slept while others stayed open.
+
+## Models, runs and benchmarks
+
+`registry.json` keeps three identifiers apart:
+
+- **Run**: one execution of an experiment, `runs/<time>-<experiment>.json`. Runs are never renamed.
+- **Candidate**: `argus-0.N` ("Argus 0.N"), one model recipe plus the run result that is its evidence.
+  The first is Argus 0.1: Text + all context (TF-IDF word 1-2-grams + 8 context features, logistic
+  regression), measured in run `2026-12-05T172614-003_context_features`.
+- **Release**: `argus-N.M` from 1.0 on, a trained model registered from a clean commit with its file hash.
+  None exist yet.
+
+Every candidate and release names a **benchmark**: a pinned snapshot, examples digest and split. Models are
+compared only on the same benchmark. `uv run pytest` checks the registry (`leadml/registry.py`).
+
 ## Setup
 
 One environment for everything, managed by [uv](https://docs.astral.sh/uv/):
@@ -34,6 +51,7 @@ it exits non-zero if a hard check fails.
 leadml/        reusable package: config, data access, dataset, checks, split, features, models,
                evaluate (metrics, intervals, curves), tracking (run records), report
 experiments/   one script per experiment (NNN_name.py), in git
+registry.json  Argus candidates, releases and benchmarks, in git
 runs/          one JSON run record per run, in git: identifiers, parameters, aggregated results only
 tests/         uv run pytest
 report/        generated HTML report (not in git)

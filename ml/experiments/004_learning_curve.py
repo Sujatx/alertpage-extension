@@ -13,7 +13,7 @@ from datetime import UTC, date, datetime
 
 from leadml.build import build
 from leadml.checks import failed_checks
-from leadml.config import MS_PER_DAY, MS_PER_SECOND, VALIDATION_START
+from leadml.config import MS_PER_DAY, MS_PER_SECOND, SLICE_A_START, VALIDATION_START
 from leadml.data import latest_snapshot
 from leadml.dataset import load_examples
 from leadml.evaluate import full_result
@@ -22,7 +22,6 @@ from leadml.models import LOGREG_PARAMS, TEXT_PARAMS, fit_and_score
 from leadml.split import chronological_split
 from leadml.tracking import write_run
 
-SLICE_A_START = '2026-11-25'
 CUTOFFS = ('2026-11-20', '2026-11-22', '2026-11-25', '2026-11-28', '2026-12-01')
 MODELS = {'text': (True, False), 'text+context_all': (True, True)}  # name -> (use_text, use_context); context visibility 'all'
 PARAMS = {

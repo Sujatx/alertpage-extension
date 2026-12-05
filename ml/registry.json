@@ -1,0 +1,24 @@
+{
+  "family": {"id": "argus", "name": "Argus"},
+  "benchmarks": {
+    "bench-2026-12-05": {
+      "snapshot": "apc_core-2026-12-05.sqlite",
+      "snapshot_sha256": "ff2060dfdb7e74f6dfb846955152a1af966408471e0957d2c7205f033ca96564",
+      "examples_digest": "2011e9767ba8a4a4",
+      "split": {"validation_start": "2026-12-01", "slice_a_start": "2026-11-25"}
+    }
+  },
+  "candidates": [
+    {
+      "id": "argus-0.1",
+      "name": "Argus 0.1",
+      "registered": "2026-12-05",
+      "recipe": "TF-IDF word 1-2-grams + 8 context features, logistic regression (balanced classes)",
+      "model_id": "text+context_all",
+      "benchmark": "bench-2026-12-05",
+      "evidence_run": "2026-12-05T172614-003_context_features.json",
+      "slices": ["A", "B"]
+    }
+  ],
+  "releases": []
+}

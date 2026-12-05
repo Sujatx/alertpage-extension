@@ -1,0 +1,159 @@
+{
+  "experiment": "002_error_analysis",
+  "created_at": "2026-12-05T17:05:38Z",
+  "snapshot": "apc_core-2026-12-05.sqlite",
+  "snapshot_sha256": "ff2060dfdb7e74f6dfb846955152a1af966408471e0957d2c7205f033ca96564",
+  "examples_digest": "2011e9767ba8a4a4",
+  "git_commit": "cb8416d8dcd4c1ca8fa314658a6e5066770cab3e",
+  "git_dirty": true,
+  "python": "3.13.5",
+  "packages": {
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5"
+  },
+  "params": {
+    "model": "as 001: tfidf 1-2 grams min_df 2 sublinear + logistic regression C 1 balanced",
+    "slices": {
+      "A": [
+        "2026-11-25",
+        "2026-12-01"
+      ],
+      "B": "validation"
+    }
+  },
+  "metrics": {
+    "A": {
+      "n_scored": 4544,
+      "n_ss": 229,
+      "group_sizes": {
+        "ss_low": 76,
+        "ss_high": 76,
+        "noise": 4315
+      },
+      "feature_rates": {
+        "water_damage_category": {
+          "ss_low": 0.421,
+          "ss_high": 0.842,
+          "noise": 0.393
+        },
+        "general_fire_only": {
+          "ss_low": 0.526,
+          "ss_high": 0.039,
+          "noise": 0.511
+        },
+        "cad_feed": {
+          "ss_low": 0.013,
+          "ss_high": 0.118,
+          "noise": 0.067
+        },
+        "two_tone_marker": {
+          "ss_low": 0.118,
+          "ss_high": 0.079,
+          "noise": 0.081
+        },
+        "transcript_words_over_60": {
+          "ss_low": 0.118,
+          "ss_high": 0.026,
+          "noise": 0.158
+        },
+        "opened_within_5_min_of_radio_time": {
+          "ss_low": 0.553,
+          "ss_high": 0.408,
+          "noise": 0.415
+        },
+        "same_county_lead_last_hour": {
+          "ss_low": 0.408,
+          "ss_high": 0.487,
+          "noise": 0.668
+        },
+        "same_source_lead_last_hour": {
+          "ss_low": 0.105,
+          "ss_high": 0.066,
+          "noise": 0.283
+        },
+        "same_county_and_category_last_hour": {
+          "ss_low": 0.276,
+          "ss_high": 0.289,
+          "noise": 0.557
+        },
+        "shares_number_with_same_county_lead_last_6h": {
+          "ss_low": 0.25,
+          "ss_high": 0.237,
+          "noise": 0.392
+        },
+        "county_claim_last_hour": {
+          "ss_low": 0.053,
+          "ss_high": 0.237,
+          "noise": 0.222
+        }
+      }
+    },
+    "B": {
+      "n_scored": 3760,
+      "n_ss": 147,
+      "group_sizes": {
+        "ss_low": 49,
+        "ss_high": 49,
+        "noise": 3613
+      },
+      "feature_rates": {
+        "water_damage_category": {
+          "ss_low": 0.49,
+          "ss_high": 0.878,
+          "noise": 0.407
+        },
+        "general_fire_only": {
+          "ss_low": 0.429,
+          "ss_high": 0.02,
+          "noise": 0.526
+        },
+        "cad_feed": {
+          "ss_low": 0.061,
+          "ss_high": 0.102,
+          "noise": 0.047
+        },
+        "two_tone_marker": {
+          "ss_low": 0.061,
+          "ss_high": 0.02,
+          "noise": 0.085
+        },
+        "transcript_words_over_60": {
+          "ss_low": 0.163,
+          "ss_high": 0.061,
+          "noise": 0.162
+        },
+        "opened_within_5_min_of_radio_time": {
+          "ss_low": 0.592,
+          "ss_high": 0.571,
+          "noise": 0.455
+        },
+        "same_county_lead_last_hour": {
+          "ss_low": 0.429,
+          "ss_high": 0.612,
+          "noise": 0.657
+        },
+        "same_source_lead_last_hour": {
+          "ss_low": 0.122,
+          "ss_high": 0.082,
+          "noise": 0.259
+        },
+        "same_county_and_category_last_hour": {
+          "ss_low": 0.306,
+          "ss_high": 0.469,
+          "noise": 0.547
+        },
+        "shares_number_with_same_county_lead_last_6h": {
+          "ss_low": 0.265,
+          "ss_high": 0.286,
+          "noise": 0.378
+        },
+        "county_claim_last_hour": {
+          "ss_low": 0.163,
+          "ss_high": 0.224,
+          "noise": 0.177
+        }
+      }
+    }
+  }
+}

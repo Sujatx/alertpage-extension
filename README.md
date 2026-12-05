@@ -1,79 +1,56 @@
 <div align="center">
-  <img src="assets/icon.png" width="80" alt="AlertPage Working Screen Assist icon">
+  <img src="assets/icon.png" width="80" alt="AlertPage icon">
 
-  # AlertPage Working Screen Assist
+  # AlertPage triage assist
 </div>
 
-A Chrome MV3 extension that reformats AlertPage's Working Screen for faster triage and
-links each lead straight through to the matching Data Feed search.
+Tools for a fire-station dispatcher who triages incident leads on AlertPage. Three parts:
 
-## Features
+1. A **Chrome extension** that makes the Working Screen faster to work with and records, passively,
+   what the dispatcher sees and decides.
+2. A **collection backend** that receives those records.
+3. A local **machine-learning** pipeline that learns, from the recorded decisions, which leads are noise
+   (Mark As Duplicate, Do Not Send) and which need attention (Send Supervisor). Its first use will be to
+   flag or reorder likely noise in her view, never to hide it.
 
-- **Cleaner lead details** — transcript, source, category, and keywords reordered into a readable block
-- **Keyword highlighting** in the transcript
-- **Inline audio player** for the transmission link
-- **Jurisdiction auto-fill** from City, closing a gap in AlertPage's own address autocomplete
-- **Reworked footer buttons** making it intuitive
-- **Monitor button** that fills (or, opt-in, sends) the chat with `/m <county>` in one click
-- **Data Feed link** that opens the Data Feed pre-filtered to a lead's system, county, and time window, reusing one tab across leads
-- **Collector** — passively records what you see and do on the Working Screen and uploads it, so the team's workflow can be measured. It never clicks or submits anything for you.
+AlertPage's own servers are not changed; everything runs in the browser, on our own Cloudflare Worker,
+or on a local laptop.
 
-## Install
+## How the parts fit
 
-```bash
-chrome://extensions → Developer mode → Load unpacked → select the extension/ folder
+```
+ AlertPage Working Screen ──► extension/ ──collector batches──► server/ (Cloudflare Worker + D1)
+   (dispatch.alertpage.net)    reformat, Monitor,                  ingest, daily reconcile,
+                               Data Feed link, collector           90-day retention
+                                                                          │
+                                                 D1 export (local, by hand)│
+                                                                          ▼
+                                                   ml/  (laptop only: snapshots, experiments, report)
 ```
 
-Then open a lead at `https://dispatch.alertpage.net/web/working-queue/<lead id>/`.
+## Components
 
-The Data Feed link needs you signed in to `ap-portal.alertpage.net` in the same browser.
-If you aren't, the link still works — it just opens the Data Feed unfiltered.
+| Folder | What it is | Documentation |
+|---|---|---|
+| [`extension/`](extension/) | Chrome MV3 extension (load this folder unpacked) | [extension/README.md](extension/README.md) |
+| [`server/`](server/) | Cloudflare Worker `apc-ingest` + D1 `apc_core`: collector ingest, cron, check-in page | [server/README.md](server/README.md) |
+| [`ml/`](ml/) | ML research and pipeline: dataset build, experiments, run records, HTML report | [ml/README.md](ml/README.md) |
+| [`tools/`](tools/) | Double-click updater for the dispatcher, release zip builder | [tools/README.md](tools/README.md) |
+| [`tests/`](tests/) | Extension `lib/` and `config/` tests (`node tests/run-tests.js`) | |
+| [`assets/`](assets/) | Icon source | |
 
-**One-time setup:** open the toolbar popup → Collector → **Your ID**, and enter your
-company ID (for example `ap422`). It is filled in from your old ID note pill if you had one.
-The collector uses it to tell dispatchers apart and won't upload until it's set.
-
-## Update
-
-Double-click `Update AlertPage.bat` (see [tools/README.md](tools/README.md)), or download the
-latest zip from GitHub and extract it over the **same** folder. Then click the reload icon on
-the extension in `chrome://extensions`. Your settings are kept.
-
-## Usage
-
-Open a lead and the layout, highlighting, audio player, and jurisdiction auto-fill are
-already applied — nothing to turn on.
-
-- **Monitor** fills the chat with `/m <county>` for you to review and send. Turn on
-  "Monitor sends instantly" in the toolbar popup to have it send instantly instead.
-- **Data Feed ↗** opens the Data Feed pre-filtered to that lead's system, county, and
-  time window, reusing one tab across leads instead of piling up new ones.
-- The toolbar icon is the only settings surface: display toggles, Data Feed link
-  options, the collector switch, Your ID and its counts, the keyword list, and quick-fill note
-  pills — everything saves as you type.
-
-## Collector
-
-On by default; switch it off under **Collector** in the popup. It records leads viewed,
-dispositions you submit, field changes on allow-listed fields, team chat in room 1,
-and what the extension itself wrote. It never reads passwords, cookies, CSRF tokens,
-the chat input box, or keystrokes. Events queue in the browser (offline is fine) and
-upload in small batches; nothing is deleted locally until the server confirms it.
-The popup shows how many are queued, sent, and quarantined.
-
-The backend is a Cloudflare Worker + D1 database in [`server/`](server/README.md),
-with a daily job that reconciles outcomes and deletes raw data after 90 days.
-
-## Network
-
-- `GET /get_systems` on `ap-portal.alertpage.net`, to turn a lead's feed name into the
-  Data Feed's system id. Cached for 12 hours.
-- `POST /v1/events:batch` on `apc-ingest.sujat.workers.dev` — the collector's uploads
-  to our own Worker. No other third-party calls, and no AI.
+Local only, never in git: `captures/` (raw captures, database snapshots, per-lead predictions),
+`docs/` (design, decisions, research log), `ml/report/` (generated report), `dist/` (release builds).
 
 ## Tests
 
 ```bash
-node tests/run-tests.js
-node server/test/ingest.test.mjs   # Worker + D1, runs locally with wrangler
+node tests/run-tests.js                 # extension lib/ + config/
+node server/test/ingest.test.mjs        # Worker + D1, locally with wrangler
+cd ml && uv run pytest                  # ML pipeline
 ```
+
+## Privacy
+
+The collector never reads passwords, cookies, CSRF tokens, the chat input box or keystrokes. Data that
+contains transcripts or chat is only analysed on the local laptop, never uploaded to a cloud service.

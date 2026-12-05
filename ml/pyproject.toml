@@ -1,0 +1,34 @@
+[project]
+name = "alertpage-ml"
+version = "0.1.0"
+description = "Local ML pipeline and prototypes for AlertPage lead triage (docs/architecture/ml-pipeline.md)"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.10",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # long SQL strings; the formatter handles code line length
+
+[tool.ruff.format]
+quote-style = "single"
+
+[build-system]  # installs leadml into .venv (editable), so experiments can import it
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["leadml"]

@@ -1,0 +1,38 @@
+"""Shared constants. Change a rule here, never by copying it into an experiment."""
+
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SNAPSHOT_DIR = REPO_ROOT / 'captures' / 'db'  # local only: snapshots hold transcripts and chat
+DERIVED_SUFFIX = '.ml.sqlite'
+RUNS_DIR = REPO_ROOT / 'ml' / 'runs'  # run records: identifiers, parameters, numbers only (in git)
+PREDICTIONS_DIR = REPO_ROOT / 'captures' / 'runs'  # per-lead scores of each run: local only, never in git
+REPORT_DIR = REPO_ROOT / 'ml' / 'report'  # generated HTML report: derived, not in git
+
+# Framing (ml-pipeline.md section 1, ADR-0017)
+POSITIVE_ACTION = 'send_supervisor'  # label 1; every other action is noise (0)
+LABEL_STATUS = 'confirmed'  # only confirmed dispositions become examples
+TEST_NOTE = 'test'  # internal note of a dispatcher's test click, not a real decision
+
+# Chronological split of the 2026-12-05 snapshot (ml-pipeline.md section 3): earlier days train, these validate.
+VALIDATION_START = '2026-12-01'  # UTC date, inclusive
+RANDOM_SEED = 0
+
+MS_PER_SECOND = 1000
+MS_PER_MINUTE = 60_000
+MS_PER_HOUR = 3_600_000
+MS_PER_DAY = 86_400_000
+LATE_ARRIVAL_MS = MS_PER_HOUR  # soft check: events reaching the server later than this
+
+# Context features (leadml/features.py)
+CONTEXT_WINDOW_MS = MS_PER_HOUR  # "recent" = opened in the previous hour
+RECENCY_CAP_MS = 24 * MS_PER_HOUR  # "minutes since last" stops here; the cap means nothing recent
+
+SQL_PARAMS = {  # named parameters available to every dataset and check query
+    'positive_action': POSITIVE_ACTION,
+    'label_status': LABEL_STATUS,
+    'test_note': TEST_NOTE,
+    'ms_per_second': MS_PER_SECOND,
+    'ms_per_day': MS_PER_DAY,
+    'late_arrival_ms': LATE_ARRIVAL_MS,
+}

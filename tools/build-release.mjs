@@ -12,8 +12,8 @@ const zip = join(dist, 'alertpage-extension.zip');
 mkdirSync(dist, { recursive: true });
 rmSync(zip, { force: true });
 
-// extension/mock is only empty vendor folders (test leftovers), so skip it.
-const items = readdirSync(ext).filter((n) => n !== 'mock');
+// extension/mock is only empty vendor folders (test leftovers), so skip it; README.md is repo documentation.
+const items = readdirSync(ext).filter((n) => n !== 'mock' && n !== 'README.md');
 
 if (process.platform === 'win32') {
   const list = items.map((n) => `'${join(ext, n)}'`).join(',');

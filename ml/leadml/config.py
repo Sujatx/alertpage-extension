@@ -36,6 +36,7 @@ TEST_START_MS = int(datetime.fromisoformat(TEST_START).replace(tzinfo=UTC).times
 # Context features (leadml/features.py)
 CONTEXT_WINDOW_MS = MS_PER_HOUR  # "recent" = opened in the previous hour
 RECENCY_CAP_MS = 24 * MS_PER_HOUR  # "minutes since last" stops here; the cap means nothing recent
+CLOCK_MARGIN_MS = 5 * MS_PER_SECOND  # 'received' context: server receipt must precede opening by this (client clocks ran up to 3.3 s ahead)
 
 SQL_PARAMS = {  # named parameters available to every dataset and check query
     'positive_action': POSITIVE_ACTION,

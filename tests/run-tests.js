@@ -28,6 +28,7 @@ var ENV = require(path.join(ROOT, 'extension/lib/collect-envelope.js'));
 var RED = require(path.join(ROOT, 'extension/lib/collect-redact.js'));
 var CHAT = require(path.join(ROOT, 'extension/lib/collect-chat.js'));
 var Q = require(path.join(ROOT, 'extension/lib/collect-queue.js'));
+var ARGUS = require(path.join(ROOT, 'extension/lib/argus-score.js'));
 
 var passed = 0;
 var failed = [];
@@ -649,6 +650,11 @@ describe('collector dispatcher id', function () {
 describe('collector envelope', function () {
   var ctx = { source: 'working_screen', occurredAt: 1700000000000, tzOffsetMin: 240, tzName: 'America/New_York',
     extensionVersion: '1.2.3', pageLoadId: 'p1', seq: 0, leadId: 42, uuid: function () { return 'u1'; } };
+  it('lists argus_scored as a model_output event with a fixed status list', function () {
+    eq(CC.CATEGORY.argus_scored, 'model_output');
+    eq(CC.ARGUS_STATUS, ['ok', 'error', 'disabled']);
+  });
+
   it('fills category and versions from the contract', function () {
     var e = ENV.buildEvent('lead_viewed', { a: 1 }, ctx);
     eq([e.event_id, e.category, e.schema_version, e.collector_version, e.lead_id, e.seq],
@@ -920,6 +926,206 @@ describe('counters', function () {
       var v = CNT.visible(b, T);
       eq(v.do_not_send + v.send_supervisor + v.mark_as_duplicate, 0); eq(v.lastAt, null);
     });
+  });
+});
+
+// ----------------------------------------------------------- Argus scorer (ADR-0021)
+
+describe('argus scorer', function () {
+  var GOLDEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/argus-golden.json'), 'utf8'));
+  var scorer = ARGUS.prepare(GOLDEN.model);
+
+  it('matches the Python spec within 1e-6 on every golden case (edge cases included)', function () {
+    var worst = 0;
+    GOLDEN.cases.forEach(function (c) {
+      var d = Math.abs(ARGUS.score(scorer, c.text, c.context).score - c.score);
+      if (d > worst) { worst = d; }
+    });
+    ok(GOLDEN.cases.length > 60, 'case count');
+    ok(worst < 1e-6, 'worst difference ' + worst);
+  });
+
+  it('tokenises like the spec: lower case, word runs of at least two characters', function () {
+    eq(ARGUS.tokens('ALPHA   a b_c	x Ünï 日本語 12 3'), ['alpha', 'b_c', 'ünï', '日本語', '12']);
+    eq(ARGUS.tokens(''), []);
+  });
+
+  it('scores empty and unknown text from the context alone', function () {
+    var c = GOLDEN.cases.filter(function (x) { return x.text === ''; })[0];
+    ok(Math.abs(ARGUS.score(scorer, '', c.context).score - c.score) < 1e-6);
+    ok(Math.abs(ARGUS.score(scorer, 'zzzz qqqq', c.context).score - c.score) < 1e-6);
+  });
+
+  it('throws on a missing or invalid context value, so the caller can log an error and move on', function () {
+    var c = GOLDEN.cases[0];
+    var bad = JSON.parse(JSON.stringify(c.context));
+    bad[Object.keys(bad)[0]] = NaN;
+    var threw = false;
+    try { ARGUS.score(scorer, c.text, bad); } catch (e) { threw = true; }
+    ok(threw, 'NaN');
+    threw = false;
+    try { ARGUS.score(scorer, c.text, null); } catch (e) { threw = true; }
+    ok(threw, 'null context');
+  });
+
+  // Local only: the real model and 500 real leads live in ml/export (never in git). Skipped when absent.
+  var LOCAL = path.join(ROOT, 'ml/export');
+  if (fs.existsSync(path.join(LOCAL, 'model.json')) && fs.existsSync(path.join(LOCAL, 'golden-local.json'))) {
+    it('matches Python on 500 real leads with the real model (local check)', function () {
+      var real = ARGUS.prepare(JSON.parse(fs.readFileSync(path.join(LOCAL, 'model.json'), 'utf8')));
+      var golden = JSON.parse(fs.readFileSync(path.join(LOCAL, 'golden-local.json'), 'utf8'));
+      var worst = 0;
+      golden.cases.forEach(function (c) {
+        var d = Math.abs(ARGUS.score(real, c.text, c.context).score - c.score);
+        if (d > worst) { worst = d; }
+      });
+      ok(golden.cases.length === 500, 'case count');
+      ok(worst < 1e-6, 'worst difference ' + worst);
+    });
+  }
+
+  it('refuses a model file it does not understand', function () {
+    var threw = false;
+    try { ARGUS.prepare({ format: 2 }); } catch (e) { threw = true; }
+    ok(threw);
+  });
+});
+
+// ----------------------------------------------------------- Argus context features (ADR-0021 step 3)
+
+describe('argus context features', function () {
+  var CTX = require(path.join(ROOT, 'extension/lib/argus-context.js'));
+  var G = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/argus-context-golden.json'), 'utf8'));
+  var mine = G.cases.filter(function (c) { return c.dispatcher === G.dispatcher; });
+
+  function replay() {
+    var recent = [];
+    var worst = 0;
+    var n = 0;
+    var reopens = 0;
+    var seen = {};   // the caller's permanent set of scored lead ids
+    mine.forEach(function (c) {
+
+      var lead = CTX.parseLead(c.body, c.header);
+      var want = { kind: c.lead.kind, source: c.lead.source, category: c.lead.category, county: c.lead.county, radio_at: c.lead.radio_at };
+      eq({ kind: lead.kind, source: lead.source, category: lead.category, county: lead.county, radio_at: lead.radioAt }, want);
+      if (!seen[c.lead_id]) {   // a re-open of a lead already scored is skipped: Python scores only the first opening
+        seen[c.lead_id] = true;
+        var f = CTX.features(lead, c.lead_id, c.at, recent);
+        Object.keys(c.features).forEach(function (k) {
+          worst = Math.max(worst, Math.abs(f[k] - c.features[k]));
+        });
+        n++;
+        recent = CTX.remember(recent, lead, c.lead_id, c.at);
+      } else {
+        reopens++;
+      }
+    });
+    return { worst: worst, n: n, reopens: reopens, recent: recent };
+  }
+
+  it('parses and computes every golden case like Python (only this dispatcher\'s events, in order)', function () {
+    var r = replay();
+    ok(r.n > 80 && r.reopens > 0, 'cases ' + r.n + ', re-opens ' + r.reopens);
+    ok(r.worst < 1e-9, 'worst difference ' + r.worst);
+  });
+
+  it('ignores the other dispatcher and anything after the lead (truncation)', function () {
+    var c = mine[mine.length - 1];
+    var lead = CTX.parseLead(c.body, c.header);
+    var before = mine.slice(0, -1).reduce(function (rec, x) {
+      return CTX.remember(rec, CTX.parseLead(x.body, x.header), x.lead_id, x.at);
+    }, []);
+    var later = before.concat([CTX.entry(lead, 999999, c.at + 60000), CTX.entry(lead, 999998, c.at)]);
+    eq(CTX.features(lead, c.lead_id, c.at, later), CTX.features(lead, c.lead_id, c.at, before));
+  });
+
+  it('counts only the first opening of a lead and drops entries older than 24 h', function () {
+    var lead = CTX.parseLead({ blob_text: '(a - tg 1) Alert Category - X Alert Keywords - k Transcript - t' }, '');
+    var r = CTX.remember([], lead, 1, 1000);
+    eq(CTX.remember(r, lead, 1, 5000).length, 1);
+    eq(CTX.remember(r, lead, 2, 1000 + CTX.KEEP_MS + 1).length, 1);
+    eq(CTX.remember(r, lead, 1, 1000 + CTX.CAP_MS + 1).length, 1);   // re-open after 24 h is still the same lead
+  });
+
+  it('reads a CAD feed, a missing header and a lead with no body', function () {
+    var cad = CTX.parseLead({ blob_text: 'Feed https://CAD.Example.com/x Smoke', county: ' Ohio ', state: 'OH' }, '12 no time');
+    eq([cad.kind, cad.source, cad.category, cad.radioAt], ['cad', 'cad:cad.example.com', 'CAD', null]);
+    var none = CTX.parseLead(undefined, undefined);
+    eq([none.kind, none.source, none.county], ['cad', 'cad:unknown', '|']);
+  });
+});
+
+// ----------------------------------------------------------- Argus shadow scoring (ADR-0021 step 5)
+
+describe('argus shadow scoring', function () {
+  var SH = require(path.join(ROOT, 'extension/lib/argus-shadow.js'));
+  var GOLD = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/argus-golden.json'), 'utf8'));
+  var model = { scorer: ARGUS.prepare(GOLD.model), id: 'test-model', sha256: 'a'.repeat(64), loadMs: 12.3456 };
+  var tick = 0;
+  var perf = function () { tick += 0.5; return tick; };
+  function view(id, at, extra) {
+    return Object.assign({
+      event_type: 'lead_viewed', lead_id: id, occurred_at: at,
+      payload: { header_text: id + ' 2026-Dec-07 10:00', snapshot: { blob_text: '(Synth Sys - TG 1) Alert Category - General Fire Alert Keywords - fire Transcript - alpha bravo', county: 'Erie', state: 'NY' } }
+    }, extra || {});
+  }
+
+  it('scores a first lead view: ok, a probability, the 8 context values, timing, an incomplete-record marker', function () {
+    var r = SH.scoreRecord(SH.emptyState(1000), view(1, 5000), model, perf);
+    var p = r.payload;
+    eq([p.status, p.model_id, p.model_sha256, p.context_window_start], ['ok', 'test-model', 'a'.repeat(64), 1000]);
+    ok(p.score > 0 && p.score < 1, 'score ' + p.score);
+    eq(Object.keys(p.context).length, 8);
+    ok(p.scoring_ms > 0 && p.load_ms === 12.346, 'timing ' + p.scoring_ms + ' ' + p.load_ms);
+    ok(!('error' in p));
+  });
+
+  it('matches the scorer called directly with the context features', function () {
+    var rec = view(2, 9000);
+    var r = SH.scoreRecord(SH.emptyState(0), rec, model, perf);
+    var direct = ARGUS.score(model.scorer, rec.payload.snapshot.blob_text, r.payload.context).score;
+    eq(r.payload.score, direct);
+  });
+
+  it('scores each lead once; a re-open logs nothing; the second lead sees the first as context', function () {
+    var a = SH.scoreRecord(SH.emptyState(0), view(1, 1000), model, perf);
+    eq(SH.scoreRecord(a.state, view(1, 2000), model, perf), null);
+    var b = SH.scoreRecord(a.state, view(2, 60000), model, perf);
+    eq(b.payload.context.source_leads_60m, 1);
+    eq(a.payload.context.source_leads_60m, 0);
+  });
+
+  it('ignores records that are not a lead view or have no lead id', function () {
+    eq(SH.scoreRecord(SH.emptyState(0), { event_type: 'field_changed', lead_id: 1 }, model, perf), null);
+    eq(SH.scoreRecord(SH.emptyState(0), view(null, 1), model, perf), null);
+    eq(SH.scoreRecord(SH.emptyState(0), null, model, perf), null);
+  });
+
+  it('logs status error with no score when the model did not load, the snapshot is missing, or scoring throws', function () {
+    var down = SH.scoreRecord(SH.emptyState(0), view(3, 1), { error: 'model_load' }, perf).payload;
+    eq([down.status, down.score, down.context, down.error], ['error', null, null, 'model_load']);
+    var nosnap = SH.scoreRecord(SH.emptyState(0), view(4, 1, { payload: { header_text: '' } }), model, perf).payload;
+    eq([nosnap.status, nosnap.error], ['error', 'no_snapshot']);
+    var broken = Object.assign({}, model, { scorer: {} });
+    var thrown = SH.scoreRecord(SH.emptyState(0), view(5, 1), broken, perf);
+    eq([thrown.payload.status, thrown.payload.error, thrown.payload.score], ['error', 'score_failed', null]);
+    ok(thrown.state.seen[5] !== undefined, 'a failed lead is not retried');
+    eq(thrown.state.recent.length, 1);
+  });
+
+  it('forgets leads last opened more than 60 days ago', function () {
+    var a = SH.scoreRecord(SH.emptyState(0), view(1, 1000), model, perf).state;
+    var pruned = SH.prune(a, 1000 + SH.SEEN_KEEP_MS + 1);
+    eq(Object.keys(pruned.seen), []);
+    eq(Object.keys(SH.prune(a, 2000).seen), ['1']);
+  });
+
+  it('only ever produces payloads the Worker accepts: numbers only, no lead text', function () {
+    var p = SH.scoreRecord(SH.emptyState(0), view(7, 1), model, perf).payload;
+    var text = JSON.stringify(p);
+    ok(text.indexOf('alpha') === -1 && text.indexOf('Erie') === -1, 'text leaked: ' + text);
+    Object.keys(p.context).forEach(function (k) { ok(typeof p.context[k] === 'number' && isFinite(p.context[k]), k); });
   });
 });
 

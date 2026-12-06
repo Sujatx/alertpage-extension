@@ -1,0 +1,6443 @@
+{
+ "dispatcher": "ap001",
+ "cases": [
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1000,
+   "at": 1796010800776,
+   "header": "1000 2026-Nov-29 22:08\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1796008080000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 45.346266666666665,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1001,
+   "at": 1796010802064,
+   "header": "1001 2026-Nov-29 21:45\n",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "|",
+    "radio_at": 1796006700000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 68.36773333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1002,
+   "at": 1796011102165,
+   "header": "1002 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1003,
+   "at": 1796011163154,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1001,
+   "at": 1796011163780,
+   "header": "1001 2026-Nov-29 21:47\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1796006820000
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1005,
+   "at": 1796011224602,
+   "header": "1005 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 7.063766666666667,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 7.063766666666667
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1006,
+   "at": 1796011525325,
+   "header": "1006 no time here",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 12.05435,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1007,
+   "at": 1796119525418,
+   "header": "1007 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1008,
+   "at": 1796227525488,
+   "header": "",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1009,
+   "at": 1796227826022,
+   "header": "1009 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1010,
+   "at": 1796227826354,
+   "header": "1010 no time here",
+   "body": {
+    "blob_text": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:cad.example.com",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1011,
+   "at": 1796227827076,
+   "header": "1011 2026-Dec-02 10:52\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1796226720000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 18.451266666666665,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1008,
+   "at": 1796227827912,
+   "header": "1008 2026-Dec-02 09:53",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1796223180000
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1000,
+   "at": 1796238628005,
+   "header": "1000 2026-Dec-02 13:09\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1796234940000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 61.46675,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.01548333333332,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1014,
+   "at": 1796238628964,
+   "header": "1014 2026-Dec-02 13:42",
+   "body": {
+    "blob_text": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:cad.example.com",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "erie|new york",
+    "radio_at": 1796236920000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 28.482733333333332,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.0435,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1015,
+   "at": 1796238929322,
+   "header": "1015 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 5.02195,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1016,
+   "at": 1796241330248,
+   "header": "1016 2026-Dec-02 13:29\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1796236140000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 86.50413333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1017,
+   "at": 1796241331598,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 2.0,
+    "source_min_since_last": 40.037933333333335,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 40.037933333333335
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1018,
+   "at": 1796241632262,
+   "header": "1018 2026-Dec-02 14:02",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1796238120000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 58.5377,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 230.08643333333333
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1019,
+   "at": 1796244033018,
+   "header": "1019 no time here",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 275.1255
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1020,
+   "at": 1796246433622,
+   "header": "1020 2026-Dec-02 14:57",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1796241420000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 83.56036666666667,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 310.12666666666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1021,
+   "at": 1796246434230,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1022,
+   "at": 1796246434641,
+   "header": "1022 2026-Dec-02 14:51\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1796241060000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 89.57735,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 85.07321666666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1019,
+   "at": 1796354435181,
+   "header": "1019 no time here",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1013,
+   "at": 1796462435232,
+   "header": "1013 2026-Dec-05 04:04",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1796461440000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 16.5872,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1025,
+   "at": 1796473236204,
+   "header": "1025 2026-Dec-05 06:56",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1796471760000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 24.6034,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1026,
+   "at": 1796473297098,
+   "header": "1026 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 1.0149
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1004,
+   "at": 1796581297917,
+   "header": "1004 2026-Dec-06 13:19",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1796581140000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 2.63195,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1028,
+   "at": 1796581298127,
+   "header": "",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1005,
+   "at": 1796689298782,
+   "header": "1005 2026-Dec-07 19:04\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1796688240000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 17.646366666666665,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1030,
+   "at": 1796689599123,
+   "header": "1030 no time here",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1031,
+   "at": 1796689600276,
+   "header": "1031 no time here",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1019,
+   "at": 1796689600765,
+   "header": "1019 no time here",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1033,
+   "at": 1796700401620,
+   "header": "1033 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 185.0473,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1034,
+   "at": 1796700402110,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.04978333333332,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1035,
+   "at": 1796700402177,
+   "header": "1035 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1036,
+   "at": 1796808403119,
+   "header": "1036 2026-Dec-09 03:53\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1796806380000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 33.71865,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1037,
+   "at": 1796819203315,
+   "header": "1037 2026-Dec-09 06:29\n",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "erie|new york",
+    "radio_at": 1796815740000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 57.721916666666665,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1038,
+   "at": 1796819203824,
+   "header": "1038 2026-Dec-09 06:59\n",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "erie|new york",
+    "radio_at": 1796817540000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 27.7304,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 0.008483333333333334,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 0.008483333333333334
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1039,
+   "at": 1796819204026,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1040,
+   "at": 1796830004924,
+   "header": "1040 2026-Dec-09 09:05\n",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "|",
+    "radio_at": 1796825100000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 81.74873333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1020,
+   "at": 1796830064933,
+   "header": "1020 2026-Dec-09 09:10\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1796825400000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 77.74888333333334,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1042,
+   "at": 1796840865529,
+   "header": "1042 2026-Dec-09 13:19\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1796840340000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 8.758816666666666,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.00993333333332,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1043,
+   "at": 1796840866570,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 0.01735,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1044,
+   "at": 1796843267087,
+   "header": "1044 2026-Dec-09 13:13\n",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1796839980000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 54.78478333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 401.05101666666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1045,
+   "at": 1796843567635,
+   "header": "1045 2026-Dec-09 12:55\n",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "ünï|ohio",
+    "radio_at": 1796838900000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 77.79391666666666,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1046,
+   "at": 1796843568307,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1047,
+   "at": 1796843869272,
+   "header": "1047 2026-Dec-09 13:57\n",
+   "body": {
+    "blob_text": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:cad.example.com",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "ünï|ohio",
+    "radio_at": 1796842620000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 20.8212,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 5.027283333333333
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1048,
+   "at": 1796843929565,
+   "header": "1048 2026-Dec-09 13:01",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1796839260000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 77.82608333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1049,
+   "at": 1796843931394,
+   "header": "1049 2026-Dec-09 13:18\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1796840280000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 60.856566666666666,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 0.030483333333333335,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1050,
+   "at": 1796843931427,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 11.072333333333333,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 231.10823333333335
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1051,
+   "at": 1796951931540,
+   "header": "1051 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1052,
+   "at": 1796951933521,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1053,
+   "at": 1796954334295,
+   "header": "",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1054,
+   "at": 1796954635217,
+   "header": "1054 no time here",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1055,
+   "at": 1796954635366,
+   "header": "1055 2026-Dec-10 20:10",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "erie|new york",
+    "radio_at": 1796951400000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 53.92276666666667,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 5.01785,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 5.01785
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1056,
+   "at": 1796954635791,
+   "header": "",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1046,
+   "at": 1796954636299,
+   "header": "1046 2026-Dec-10 20:18",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1796951880000
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1058,
+   "at": 1796957036655,
+   "header": "1058 2026-Dec-10 20:27\n",
+   "body": {
+    "blob_text": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:cad.example.com",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "kent|michigan",
+    "radio_at": 1796952420000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 76.94425,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1059,
+   "at": 1796957096658,
+   "header": "1059 2026-Dec-10 20:16",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1796951760000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 88.9443,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1060,
+   "at": 1796957157537,
+   "header": "1060 2026-Dec-10 21:42\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1796956920000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 3.95895,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 1.01465,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1061,
+   "at": 1796959557880,
+   "header": "1061 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1051,
+   "at": 1796959559265,
+   "header": "1051 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1002,
+   "at": 1796961959694,
+   "header": "1002 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 40.030233333333335,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 80.03595
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1064,
+   "at": 1796972760452,
+   "header": "1064 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 347.1155166666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1065,
+   "at": 1796972760837,
+   "header": "1065 2026-Dec-11 01:06",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1796969160000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 60.01395,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 260.055,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1066,
+   "at": 1796972762652,
+   "header": "1066 2026-Dec-11 01:15\n",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "kent|michigan",
+    "radio_at": 1796969700000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 51.0442,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 262.09995
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1043,
+   "at": 1796983563094,
+   "header": "1043 2026-Dec-11 04:05\n",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1796979900000
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1068,
+   "at": 1796983863095,
+   "header": "1068 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 532.1925833333333,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 532.1925833333333
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1069,
+   "at": 1796983864529,
+   "header": "",
+   "body": {
+    "blob_text": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:cad.example.com",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1070,
+   "at": 1796984165176,
+   "header": "1070 2026-Dec-11 04:20",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1796980800000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 56.08626666666667,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 5.034683333333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1071,
+   "at": 1796984465538,
+   "header": "1071 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 375.0974,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1072,
+   "at": 1796986865659,
+   "header": "1072 2026-Dec-11 04:55\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1796982900000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 66.09431666666667,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 235.08036666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1069,
+   "at": 1796986926203,
+   "header": "1069 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 1.0090666666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1074,
+   "at": 1796986927363,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 41.03041666666667,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 0.019333333333333334
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1075,
+   "at": 1796997727586,
+   "header": "1075 2026-Dec-11 08:24\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1796995440000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 38.12643333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.00371666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1076,
+   "at": 1797105727639,
+   "header": "1076 2026-Dec-12 13:35",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1797100500000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 87.12731666666667,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1077,
+   "at": 1797116527645,
+   "header": "1077 no time here",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1078,
+   "at": 1797116587789,
+   "header": "1078 2026-Dec-12 17:14\n",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1797113640000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 49.12981666666666,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1079,
+   "at": 1797118988220,
+   "header": "1079 no time here",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1080,
+   "at": 1797118989433,
+   "header": "1080 2026-Dec-12 18:15\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1797117300000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 28.157216666666667,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1081,
+   "at": 1797226990395,
+   "header": "1081 no time here",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1082,
+   "at": 1797226991155,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 0.012666666666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1083,
+   "at": 1797334991210,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1084,
+   "at": 1797335051555,
+   "header": "1084 2026-Dec-15 06:27",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1797334020000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 17.192583333333335,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 1.00575,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1085,
+   "at": 1797345852251,
+   "header": "1085 2026-Dec-15 08:27",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1797341220000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 77.20418333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.0116,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 180.0116
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1032,
+   "at": 1797348252581,
+   "header": "1032 2026-Dec-15 10:14\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1797347640000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 10.209683333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1087,
+   "at": 1797350652773,
+   "header": "1087 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1088,
+   "at": 1797350712818,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1089,
+   "at": 1797458713289,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1090,
+   "at": 1797458714126,
+   "header": "1090 2026-Dec-16 16:03\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1797454980000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 62.23543333333333,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 0.01395,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1040,
+   "at": 1797458715986,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1092,
+   "at": 1797566716535,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1093,
+   "at": 1797566776758,
+   "header": "1093 2026-Dec-17 23:00",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1797566400000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 6.2793,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 1.0037166666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1072,
+   "at": 1797577577418,
+   "header": "1072 2026-Dec-18 01:38\n",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1797575880000
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1095,
+   "at": 1797577577948,
+   "header": "1095 2026-Dec-18 01:49",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1797576540000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 17.299133333333334,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1096,
+   "at": 1797579978323,
+   "header": "1096 2026-Dec-18 02:24",
+   "body": {
+    "blob_text": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:cad.example.com",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "kent|michigan",
+    "radio_at": 1797578640000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 22.30538333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1063,
+   "at": 1797579980106,
+   "header": "1063 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1078,
+   "at": 1797579981750,
+   "header": "1078 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 40.06336666666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 220.0832
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1099,
+   "at": 1797579982731,
+   "header": "1099 no time here",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1100,
+   "at": 1797579982996,
+   "header": "1100 2026-Dec-18 01:57",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "kent|michigan",
+    "radio_at": 1797577020000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 49.383266666666664,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 0.07788333333333333
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1101,
+   "at": 1797580043035,
+   "header": "1101 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 2.0,
+    "source_min_since_last": 1.0214166666666666,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 1.0488166666666667
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1102,
+   "at": 1797580044347,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 1.0706833333333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1103,
+   "at": 1797580044372,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 2.0,
+    "source_min_since_last": 0.0004166666666666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1104,
+   "at": 1797580046285,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1105,
+   "at": 1797580046704,
+   "header": "",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1106,
+   "at": 1797590846879,
+   "header": "1106 2026-Dec-18 05:16",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1797588960000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 31.447983333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.04178333333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 180.06406666666666
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1107,
+   "at": 1797590848639,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1108,
+   "at": 1797590850268,
+   "header": "1108 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 0.05648333333333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1109,
+   "at": 1797591150955,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 185.132,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 185.10971666666666
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1070,
+   "at": 1797601950970,
+   "header": "1070 no time here",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 366.13731666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 366.13731666666666
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1111,
+   "at": 1797601951436,
+   "header": "1111 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 185.01946666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 180.00801666666666
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1112,
+   "at": 1797602252138,
+   "header": "1112 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 190.05831666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1113,
+   "at": 1797602312738,
+   "header": "1113 2026-Dec-18 08:57",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1797602220000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 1.5456333333333334,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 6.0217,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 6.0217
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1114,
+   "at": 1797602314713,
+   "header": "1114 2026-Dec-18 08:37",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1797601020000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 21.57855,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 186.06263333333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1115,
+   "at": 1797602316295,
+   "header": "1115 no time here",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 6.08875,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1116,
+   "at": 1797602376366,
+   "header": "1116 2026-Dec-18 07:45",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1797597900000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 74.6061,
+    "source_leads_60m": 2.0,
+    "source_min_since_last": 1.0604666666666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 192.15811666666667
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1117,
+   "at": 1797613177138,
+   "header": "1117 no time here",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 773.3396666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 552.2131833333333
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1118,
+   "at": 1797615577332,
+   "header": "",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 592.1771333333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1119,
+   "at": 1797617977807,
+   "header": "1119 2026-Dec-18 12:33\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1797615180000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 46.630116666666666,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 632.1920333333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1120,
+   "at": 1797618038453,
+   "header": "1120 2026-Dec-18 12:45\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1797615900000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 35.640883333333335,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 261.03478333333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1121,
+   "at": 1797628838532,
+   "header": "1121 2026-Dec-18 16:08\n",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "ünï|ohio",
+    "radio_at": 1797628080000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 12.6422,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 442.03728333333333,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 448.12603333333334
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1081,
+   "at": 1797628839983,
+   "header": "",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 221.04418333333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 813.2213166666667
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1123,
+   "at": 1797631240607,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 482.0982333333333,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1124,
+   "at": 1797642041401,
+   "header": "1124 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.01323333333335,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 400.0491333333333
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1125,
+   "at": 1797644442242,
+   "header": "1125 2026-Dec-18 19:54",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1797641640000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 46.704033333333335,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 521.0850666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1126,
+   "at": 1797644442437,
+   "header": "1126 2026-Dec-18 19:50\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1797641400000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 50.707283333333336,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 441.07716666666664,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1127,
+   "at": 1797644742853,
+   "header": "1127 2026-Dec-18 20:38\n",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "ünï|ohio",
+    "radio_at": 1797644280000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 7.714216666666666,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 265.0720166666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 265.0720166666667
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1128,
+   "at": 1797644744767,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 5.042083333333333,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1300.4705333333334
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1129,
+   "at": 1797644746119,
+   "header": "1129 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 708.2330166666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1039,
+   "at": 1797645046920,
+   "header": "1039 2026-Dec-18 19:28",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1797640080000
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1131,
+   "at": 1797647447757,
+   "header": "1131 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 45.0273,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1132,
+   "at": 1797647449244,
+   "header": "1132 2026-Dec-18 21:30",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "erie|new york",
+    "radio_at": 1797647400000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.8207333333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1133,
+   "at": 1797647449681,
+   "header": "1133 2026-Dec-18 20:44",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "|",
+    "radio_at": 1797644640000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 46.82801666666667,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 45.1138,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1134,
+   "at": 1797647451005,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1135,
+   "at": 1797647451720,
+   "header": "1135 2026-Dec-18 20:45",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1797644700000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 45.862,
+    "source_leads_60m": 2.0,
+    "source_min_since_last": 45.115883333333336,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 90.17198333333333
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1136,
+   "at": 1797658251775,
+   "header": "1136 2026-Dec-18 23:38\n",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1797655080000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 52.86291666666666,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.00091666666665,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 932.2843666666666
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1137,
+   "at": 1797658252239,
+   "header": "1137 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 230.16336666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 671.2405333333334
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1138,
+   "at": 1797658252420,
+   "header": "1138 2026-Dec-18 23:30",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1797654600000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 60.873666666666665,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 0.01075,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1304.5111666666667
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1139,
+   "at": 1797658252968,
+   "header": "1139 no time here",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.03271666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1039,
+   "at": 1797660653946,
+   "header": "",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1141,
+   "at": 1797663054106,
+   "header": "1141 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 80.03111666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 260.05168333333336
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1142,
+   "at": 1797663054600,
+   "header": "1142 2026-Dec-19 01:08\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1797660480000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 42.91,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 0.008233333333333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 310.2027166666667
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1118,
+   "at": 1797663114960,
+   "header": "1118 2026-Dec-19 01:02",
+   "body": {
+    "blob_text": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:cad.example.com",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "|",
+    "radio_at": 1797660120000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 49.916,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1385.6106166666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 261.08798333333334
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1144,
+   "at": 1797663116912,
+   "header": "1144 2026-Dec-19 01:49",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "kent|michigan",
+    "radio_at": 1797662940000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 2.9485333333333332,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 261.1205166666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1385.5652666666667
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1145,
+   "at": 1797665517434,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 791.31635,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 301.09523333333334
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1085,
+   "at": 1797665517862,
+   "header": "1085 2026-Dec-19 01:45\n",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "kent|michigan",
+    "radio_at": 1797662700000
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1147,
+   "at": 1797676317936,
+   "header": "",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 220.01706666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 220.0496
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1061,
+   "at": 1797676378418,
+   "header": "1061 no time here",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1149,
+   "at": 1797678778973,
+   "header": "1149 no time here",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 567.2686666666667
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1150,
+   "at": 1797689579960,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 792.3093166666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 747.2532166666666
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1151,
+   "at": 1797700380906,
+   "header": "1151 2026-Dec-19 11:21\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1797697260000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 52.0151,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.01576666666668,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1088,
+   "at": 1797700681686,
+   "header": "1088 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1153,
+   "at": 1797700683426,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 5.042,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 185.05776666666668
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1154,
+   "at": 1797700983810,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 892.26755,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 632.1617333333334
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1155,
+   "at": 1797711784284,
+   "header": "1155 2026-Dec-19 14:13\n",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "erie|new york",
+    "radio_at": 1797707580000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 70.0714,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 591.1058,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1156,
+   "at": 1797711785440,
+   "header": "1156 no time here",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 550.1077833333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 811.1421333333333
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1104,
+   "at": 1797714186140,
+   "header": "1104 no time here",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 40.01166666666666,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 631.1367333333334
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1158,
+   "at": 1797714188074,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 225.07746666666668,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1159,
+   "at": 1797714489061,
+   "header": "1159 2026-Dec-19 16:08",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1797714480000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.15101666666666666,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 816.1937833333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 816.1937833333334
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1028,
+   "at": 1797714549671,
+   "header": "1028 2026-Dec-19 15:21",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1797711660000
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1161,
+   "at": 1797714549681,
+   "header": "1161 no time here",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 938.2876833333333,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 236.14625
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1143,
+   "at": 1797822550512,
+   "header": "1143 2026-Dec-20 21:48",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "erie|new york",
+    "radio_at": 1797821280000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 21.1752,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1163,
+   "at": 1797822552411,
+   "header": "1163 2026-Dec-20 21:36",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1797820560000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 33.20685,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1144,
+   "at": 1797822554352,
+   "header": "",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1165,
+   "at": 1797824954590,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1166,
+   "at": 1797932954861,
+   "header": "1166 2026-Dec-22 03:51",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1797929460000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 58.247683333333335,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1142,
+   "at": 1797932955350,
+   "header": "1142 2026-Dec-22 04:12\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1797930720000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 37.255833333333335,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1168,
+   "at": 1797935356181,
+   "header": "1168 2026-Dec-22 04:14\n",
+   "body": {
+    "blob_text": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:cad.example.com",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "erie|new york",
+    "radio_at": 1797930840000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 75.26968333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1169,
+   "at": 1797935356214,
+   "header": "1169 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1170,
+   "at": 1797937757107,
+   "header": "1170 2026-Dec-22 05:41",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1797936060000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 28.285116666666667,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1171,
+   "at": 1798045757470,
+   "header": "1171 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1172,
+   "at": 1798056558351,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 180.01468333333332,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1173,
+   "at": 1798056560202,
+   "header": "1173 no time here",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1174,
+   "at": 1798067360486,
+   "header": "1174 2026-Dec-23 17:32",
+   "body": {
+    "blob_text": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:other.example.org",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed http://other.example.org/y Smoke Water Damage",
+    "county": "|",
+    "radio_at": 1798065120000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 37.341433333333335,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1175,
+   "at": 1798175360643,
+   "header": "",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1118,
+   "at": 1798175420755,
+   "header": "1118 2026-Dec-24 22:58\n",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "ünï|ohio",
+    "radio_at": 1798171080000
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1177,
+   "at": 1798186221269,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1178,
+   "at": 1798186221858,
+   "header": "1178 2026-Dec-25 02:56\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1798185360000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 14.3643,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1179,
+   "at": 1798188621886,
+   "header": "1179 2026-Dec-25 02:33\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1798183980000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 77.36476666666667,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1180,
+   "at": 1798188622644,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 0.012633333333333333,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1181,
+   "at": 1798199423130,
+   "header": "1181 no time here",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1182,
+   "at": 1798199423726,
+   "header": "1182 2026-Dec-25 05:34",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1798194840000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 76.39543333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1183,
+   "at": 1798199724693,
+   "header": "1183 2026-Dec-25 06:07\n",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1798196820000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 48.41155,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 5.016116666666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1184,
+   "at": 1798202124899,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 265.0605,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1185,
+   "at": 1798310125081,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1006,
+   "at": 1798310185440,
+   "header": "1006 2026-Dec-26 12:39\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1798306740000
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1187,
+   "at": 1798320985686,
+   "header": "1187 2026-Dec-26 15:20\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1798316400000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 76.4281,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1188,
+   "at": 1798320985878,
+   "header": "1188 no time here",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "erie|new york",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1189,
+   "at": 1798320986220,
+   "header": "1189 2026-Dec-26 15:33\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1798317180000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 63.437,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1086,
+   "at": 1798320987620,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 181.04231666666666,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 0.032233333333333336
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1191,
+   "at": 1798321048232,
+   "header": "1191 2026-Dec-26 16:32",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1798320720000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 5.470533333333333,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 1.0102,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1192,
+   "at": 1798321049480,
+   "header": "1192 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 2.0,
+    "source_min_since_last": 0.0208,
+    "county_cat_leads_60m": 2.0,
+    "county_cat_min_since_last": 1.031
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1193,
+   "at": 1798323449985,
+   "header": "1193 no time here",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 41.07165,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1194,
+   "at": 1798431450053,
+   "header": "",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1195,
+   "at": 1798431510966,
+   "header": "1195 2026-Dec-27 22:09\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1798427340000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 69.5161,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1196,
+   "at": 1798431511949,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1197,
+   "at": 1798431512157,
+   "header": "1197 2026-Dec-27 22:00",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1798426800000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 78.53595,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1198,
+   "at": 1798433912314,
+   "header": "1198 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 40.00261666666667,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 40.022466666666666
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1011,
+   "at": 1798433973157,
+   "header": "",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1029,
+   "at": 1798444773484,
+   "header": "1029 2026-Dec-28 02:56",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1798444560000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 3.5580666666666665,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 181.0195,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1201,
+   "at": 1798455573737,
+   "header": "1201 2026-Dec-28 04:41\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1798450860000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 78.56228333333334,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 401.0461833333333,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1202,
+   "at": 1798455574083,
+   "header": "1202 no time here",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 402.06716666666665,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1203,
+   "at": 1798455575435,
+   "header": "1203 no time here",
+   "body": {
+    "blob_text": "free text with no structure ( Alert Category - missing )",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "free text with no structure ( Alert Category - missing )",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1032,
+   "at": 1798455575968,
+   "header": "1032 2026-Dec-28 05:47\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1798454820000
+   },
+   "features": null
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1205,
+   "at": 1798455577678,
+   "header": "1205 2026-Dec-28 05:15\n",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1798452900000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 44.627966666666666,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1206,
+   "at": 1798455878416,
+   "header": "1206 2026-Dec-28 05:29",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1798453740000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 35.64026666666667,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1207,
+   "at": 1798455879092,
+   "header": "1207 2026-Dec-28 05:27",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": 1798453620000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 37.65153333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 406.11905,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1208,
+   "at": 1798455880820,
+   "header": "",
+   "body": {
+    "blob_text": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:cad.example.com",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed https://CAD.Example.com/x Smoke Water Damage",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1209,
+   "at": 1798455880902,
+   "header": "1209 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 185.12363333333334,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1210,
+   "at": 1798455880925,
+   "header": "1210 no time here",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 0.03055,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1211,
+   "at": 1798455881727,
+   "header": "1211 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Structure Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Structure Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 1440.0,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1136,
+   "at": 1798455941986,
+   "header": "",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "ünï|ohio",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 6.109183333333333,
+    "county_cat_leads_60m": 1.0,
+    "county_cat_min_since_last": 6.109183333333333
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1213,
+   "at": 1798458342159,
+   "header": "1213 2026-Dec-28 06:06",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1798455960000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 39.70265,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 41.02095,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1214,
+   "at": 1798458344084,
+   "header": "1214 no time here",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "",
+    "state": ""
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "|",
+    "radio_at": null
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 0.0,
+    "source_leads_60m": 2.0,
+    "source_min_since_last": 0.03208333333333333,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 447.1987833333333
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1215,
+   "at": 1798458644497,
+   "header": "1215 2026-Dec-28 06:25\n",
+   "body": {
+    "blob_text": "\n  (other (x) - tg 3)\n\n  Alert Category - General Fire Smoke Water Damage\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "other (x) - tg 3",
+    "category": "General Fire Smoke Water Damage",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1798457100000
+   },
+   "features": {
+    "is_water_damage": 1.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 25.741616666666665,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 51.11365,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1216,
+   "at": 1798458645723,
+   "header": "1216 2026-Dec-28 06:27\n",
+   "body": {
+    "blob_text": "\n  (Synth Sys - TG 2)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 2",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "kent|michigan",
+    "radio_at": 1798457220000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 23.76205,
+    "source_leads_60m": 1.0,
+    "source_min_since_last": 46.12178333333333,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1062,
+   "at": 1798469446670,
+   "header": "1062 2026-Dec-28 08:23\n",
+   "body": {
+    "blob_text": "Incident feed no link here Smoke Water Damage",
+    "county": "  Kent ",
+    "state": "Michigan"
+   },
+   "lead": {
+    "kind": "cad",
+    "source": "cad:unknown",
+    "category": "CAD",
+    "keywords": "",
+    "transcript": "Incident feed no link here Smoke Water Damage",
+    "county": "kent|michigan",
+    "radio_at": 1798464180000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 0.0,
+    "is_cad_feed": 1.0,
+    "radio_age_min": 87.77783333333333,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 225.07806666666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap002",
+   "lead_id": 1218,
+   "at": 1798469507206,
+   "header": "1218 2026-Dec-28 08:59\n",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Erie",
+    "state": "New York"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "erie|new york",
+    "radio_at": 1798466340000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 52.786766666666665,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 227.09131666666667,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 1440.0
+   }
+  },
+  {
+   "dispatcher": "ap001",
+   "lead_id": 1219,
+   "at": 1798480307723,
+   "header": "1219 2026-Dec-28 12:41",
+   "body": {
+    "blob_text": "\n  (synth sys - tg 1)\n\n  Alert Category - General Fire\n\n  Alert Keywords - fire\n\n  Transcript - alpha bravo\u001cdelta\n\n-",
+    "county": "Ünï",
+    "state": "Ohio"
+   },
+   "lead": {
+    "kind": "radio",
+    "source": "synth sys - tg 1",
+    "category": "General Fire",
+    "keywords": "fire",
+    "transcript": "alpha bravo delta -",
+    "county": "ünï|ohio",
+    "radio_at": 1798479660000
+   },
+   "features": {
+    "is_water_damage": 0.0,
+    "is_general_fire_only": 1.0,
+    "is_cad_feed": 0.0,
+    "radio_age_min": 10.795383333333334,
+    "source_leads_60m": 0.0,
+    "source_min_since_last": 366.06065,
+    "county_cat_leads_60m": 0.0,
+    "county_cat_min_since_last": 366.09273333333334
+   }
+  }
+ ]
+}

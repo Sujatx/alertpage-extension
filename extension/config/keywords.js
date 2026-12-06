@@ -45,7 +45,8 @@
     footerReshuffleEnabled: true,
     monitorAutoSendEnabled: false,
     darkMode: false,
-    collectorEnabled: true   // passive data collector; read as !== false
+    collectorEnabled: true,   // passive data collector; read as !== false
+    argusShadowEnabled: true   // Argus shadow scoring (logs a score, shows nothing); read as !== false
   };
 
   var api = {

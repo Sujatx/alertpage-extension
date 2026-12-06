@@ -59,6 +59,12 @@ the chat input box, or keystrokes. Events queue in the browser (offline is fine)
 upload in small batches; nothing is deleted locally until the server confirms it.
 The popup shows how many are queued, sent, and quarantined.
 
+**Argus shadow scoring** (on by default, own switch "Argus" in the popup, needs the collector on): the first time you
+open a lead, a small model built into the extension (`model/argus-model.json`) scores it inside the
+background worker and logs the score and the 8 numbers it used (`argus_scored`). Nothing is shown on the
+page and no lead text is sent with it. It keeps a compact list of the leads you opened in the last week
+(`apa.argus`, no text) as context.
+
 The backend is a Cloudflare Worker + D1 database in [`server/`](../server/README.md),
 with a daily job that reconciles outcomes and deletes raw data after 90 days.
 

@@ -31,7 +31,8 @@
     events_quarantined: 'collector_health',
     queue_cap_reached: 'collector_health',
     settings_changed: 'collector_health',
-    dispatcher_id_missing: 'collector_health'
+    dispatcher_id_missing: 'collector_health',
+    argus_scored: 'model_output'   // ADR-0021: shadow-mode score, one per lead; numbers only, never text
   };
 
   var api = {
@@ -41,6 +42,8 @@
     CATEGORY: CATEGORY,
     SOURCES: ['working_screen', 'data_feed', 'extension_ui', 'service_worker'],
     CHAT_ROOM_ID: 1,
+    ARGUS_STATUS: ['ok', 'error', 'disabled'],
+    ARGUS_MAX_CONTEXT_KEYS: 16,
 
     // ADR-0016: the userID pill, trimmed + lowercased; format-only check.
     DISPATCHER_ID_RE: /^[a-z0-9][a-z0-9_-]{0,31}$/,

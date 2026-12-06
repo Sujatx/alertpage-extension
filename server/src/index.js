@@ -33,6 +33,20 @@ async function pseudonym(secret, author) {
   return 'h_' + hex(await crypto.subtle.sign('HMAC', hmacKey, enc.encode(author))).slice(0, 16);
 }
 
+// ADR-0021: a shadow score is numbers only (the model's id and hash, the score, the context values it used, timing).
+const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
+function argusPayloadOk(p) {
+  if (typeof p.model_id !== 'string' || !p.model_id || p.model_id.length > 64 || typeof p.model_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(p.model_sha256)) return false;
+  if (!C.ARGUS_STATUS.includes(p.status)) return false;
+  for (const k of ['scoring_ms', 'load_ms']) if (p[k] != null && (!isNum(p[k]) || p[k] < 0)) return false;
+  if (p.context_window_start != null && !isInt(p.context_window_start)) return false;
+  if (p.error != null && (typeof p.error !== 'string' || p.error.length > 120)) return false;
+  if (p.status !== 'ok') return p.score == null && p.context == null;
+  if (!isNum(p.score) || p.score < 0 || p.score > 1 || !isObj(p.context)) return false;
+  const keys = Object.keys(p.context);
+  return keys.length > 0 && keys.length <= C.ARGUS_MAX_CONTEXT_KEYS && keys.every((k) => k.length <= 40 && isNum(p.context[k]));
+}
+
 // Returns {code} on rejection or {row, identity?} on success (row is the stamped record for json_each).
 async function validateEvent(e) {
   if (!isObj(e)) return { code: 'malformed_event' };
@@ -80,6 +94,8 @@ async function validateEvent(e) {
     if ((p.ap_user_id != null && !isInt(p.ap_user_id)) || (p.own_chat_handle != null && (typeof p.own_chat_handle !== 'string' || p.own_chat_handle.length > 64)))
       return { code: 'invalid_payload' };
     identity = { ap: p.ap_user_id ?? null, handle: p.own_chat_handle ? normStr(p.own_chat_handle) || null : null };
+  } else if (e.event_type === 'argus_scored') {
+    if (!argusPayloadOk(p) || e.lead_id == null) return { code: 'invalid_payload' };
   }
   const text = JSON.stringify(payload);
   if (enc.encode(text).length > C.MAX_PAYLOAD_BYTES) return { code: 'payload_too_large' };

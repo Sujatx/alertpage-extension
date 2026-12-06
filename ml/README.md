@@ -73,6 +73,7 @@ Per-lead scores of each run are saved to `captures/runs/<run>.npz` (local only).
 uv run python -m leadml                         # build the dataset and run the checks
 uv run python experiments/003_context_features.py   # run an experiment; writes runs/<time>-<name>.json
 uv run python -m leadml.report                  # report/index.html from all run records
+uv run python -m leadml.export                  # model.json for the extension (ml/export, local only); --fixture rewrites tests/fixtures; `node tools/build-release.mjs` copies it into the zip as model/argus-model.json
 uv run pytest                                   # tests
 uv run ruff check . && uv run ruff format .     # lint and format
 ```

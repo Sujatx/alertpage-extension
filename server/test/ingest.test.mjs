@@ -306,11 +306,31 @@ try {
     eq(counts('t13').events, 12, 'recent events survived');
   });
 
+  await test('argus_scored: numbers-only shadow score accepted; bad status, text or missing lead rejected (ADR-0021)', async () => {
+    const H = 'a'.repeat(64);
+    const ok1 = { model_id: 'argus-test', model_sha256: H, status: 'ok', score: 0.31, context: { is_cad_feed: 0, radio_age_min: 4.5 }, context_window_start: 1700000000000, scoring_ms: 3.2, load_ms: 20.5 };
+    const err = { model_id: 'argus-test', model_sha256: H, status: 'error', score: null, context: null, error: 'bad_context' };
+    const bad = [
+      ['no lead', ev('t21', 'argus_scored', ok1)],
+      ['bad status', ev('t21', 'argus_scored', { ...ok1, status: 'maybe' }, { lead: 3 })],
+      ['score out of range', ev('t21', 'argus_scored', { ...ok1, score: 1.5 }, { lead: 4 })],
+      ['text in context', ev('t21', 'argus_scored', { ...ok1, context: { note: 'transcript text' } }, { lead: 5 })],
+      ['negative load time', ev('t21', 'argus_scored', { ...ok1, load_ms: -1 }, { lead: 8 })],
+      ['bad hash', ev('t21', 'argus_scored', { ...ok1, model_sha256: 'xyz' }, { lead: 6 })],
+      ['error with a score', ev('t21', 'argus_scored', { ...err, score: 0.2 }, { lead: 7 })],
+    ];
+    const r = await post(batch([ev('t21', 'argus_scored', ok1, { lead: 1 }), ev('t21', 'argus_scored', err, { lead: 2 }), ...bad.map((b) => b[1])]));
+    eq(r.body.results.map((x) => x.code ?? x.status), ['accepted', 'accepted', ...bad.map(() => 'invalid_payload')], 'results ' + bad.map((b) => b[0]));
+    eq(counts('t21').events, 2, 'events stored');
+    eq(one(`SELECT category, lead_id FROM events WHERE dispatcher_id='t21' AND lead_id=1`), { category: 'model_output', lead_id: 1 }, 'row');
+  });
+
   await test('report: 404 without the right key; with it, counts per dispatcher and no lead or chat text', async () => {
     for (const q of ['', '?key=', '?key=wrong']) eq((await fetch(MAIN + '/report' + q)).status, 404, 'status for ' + q);
     const r = await fetch(MAIN + '/report?key=testkey'), html = await r.text();
     eq(r.status, 200, 'status: ' + html.slice(0, 200));
     ok(html.includes('t13: 7<') && html.includes('7 do not send (100%)'), 'counts missing');
+    ok(html.includes('t21: 2 scored') && html.includes('1 errors'), 'argus section missing');
     ok(!html.includes('dup of 1') && !html.includes('PAGING') && !html.includes('synthetic'), 'stored text leaked');
   });
 

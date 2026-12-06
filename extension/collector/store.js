@@ -11,16 +11,19 @@
 'use strict';
 
 importScripts('config/collector-settings.js', 'lib/collect-canon.js', 'lib/collect-envelope.js',
-  'lib/collect-queue.js');
+  'lib/collect-queue.js', 'lib/argus-score.js', 'lib/argus-context.js', 'lib/argus-shadow.js');
 
 (function (root) {
   var C = root.APA.collectorConfig, CANON = root.APA.canon, ENV = root.APA.envelope, Q = root.APA.queue;
+  var SHADOW = root.APA.argusShadow, ARGUS = root.APA.argusScore;
 
   var ALARM = 'apc.tick';
   var STATUS_KEY = 'apc.status';
   var PILLS_KEY = 'apa.pills';
   var ID_KEY = 'apa.dispatcherId';
   var SETTINGS_KEY = 'apa.settings';
+  var ARGUS_KEY = 'apa.argus';
+  var MODEL_PATH = 'model/argus-model.json';
   var HOUR = 3600 * 1000;
   var FETCH_TIMEOUT_MS = 30000;
   var TZ = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'UTC';
@@ -168,11 +171,70 @@ importScripts('config/collector-settings.js', 'lib/collect-canon.js', 'lib/colle
     }
   }
 
+  // ------------------------------------------------------- Argus shadow mode (ADR-0021)
+  // Scores each lead once, at its first lead_viewed, inside the worker, and queues an argus_scored event.
+  // Nothing is shown to the dispatcher. Any failure is swallowed: it must never block the queue.
+
+  var modelPromise = null;
+  function loadModel() {
+    if (!modelPromise) {
+      modelPromise = (async function () {
+        var t0 = performance.now();
+        var resp = await fetch(chrome.runtime.getURL(MODEL_PATH));
+        if (!resp.ok) { throw new Error('model file ' + resp.status); }
+        var buf = await resp.arrayBuffer();
+        var sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', buf)), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        var json = JSON.parse(new TextDecoder().decode(buf));
+        return { scorer: ARGUS.prepare(json), id: json.model_id, sha256: sha, loadMs: performance.now() - t0, reported: false };
+      })().catch(function (e) { modelPromise = null; console.warn('[apc] argus model', e); return { error: 'model_load' }; });
+    }
+    return modelPromise;
+  }
+
+  // A UUID that depends only on (model, dispatcher, lead), so scoring the same lead twice queues one event.
+  async function argusEventId(modelSha, dispatcher, leadId) {
+    var bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(['argus', modelSha, dispatcher, leadId].join('|'))));
+    bytes[6] = (bytes[6] & 0x0f) | 0x50; bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    var h = Array.from(bytes.slice(0, 16), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    return [h.slice(0, 8), h.slice(8, 12), h.slice(12, 16), h.slice(16, 20), h.slice(20, 32)].join('-');
+  }
+
+  async function shadowScore(recs) {
+    var views = recs.filter(function (r) { return r && r.event_type === 'lead_viewed'; })
+      .sort(function (a, b) { return a.occurred_at - b.occurred_at; });
+    if (!views.length) { return; }
+    var got = await storageGet([SETTINGS_KEY, ARGUS_KEY, ID_KEY]);
+    if (got[SETTINGS_KEY] && got[SETTINGS_KEY].argusShadowEnabled === false) { return; }
+    var now = Date.now();
+    var state = got[ARGUS_KEY] && got[ARGUS_KEY].seen ? got[ARGUS_KEY] : SHADOW.emptyState(now);
+    var dispatcher = ENV.normaliseDispatcherId(got[ID_KEY]);
+    var model = await loadModel();
+    var events = [];
+    for (var i = 0; i < views.length; i++) {
+      var use = model.error ? model : Object.assign({}, model, { loadMs: model.reported ? null : model.loadMs });
+      var r = SHADOW.scoreRecord(state, views[i], use, function () { return performance.now(); });
+      if (!r) { continue; }
+      if (!model.error) { model.reported = true; }
+      state = r.state;
+      var id = await argusEventId(r.payload.model_sha256, dispatcher, views[i].lead_id);
+      events.push(ENV.buildEvent('argus_scored', r.payload, {
+        source: 'service_worker', occurredAt: views[i].occurred_at, tzOffsetMin: new Date().getTimezoneOffset(), tzName: TZ,
+        extensionVersion: chrome.runtime.getManifest().version, leadId: views[i].lead_id, workingQueueId: views[i].working_queue_id,
+        uuid: function () { return id; }
+      }));
+    }
+    if (!events.length) { return; }
+    await ingest(events);   // events first: a crash before the state is saved re-scores to the same event id
+    await storageSet({ [ARGUS_KEY]: SHADOW.prune(state, now) });
+  }
+
   async function drainEntries(entries) {
     var keys = Object.keys(entries).filter(function (k) { return k.indexOf(C.OUTBOX_PREFIX) === 0; });
     if (!keys.length) { return; }
     await loadState();
-    await ingest(keys.map(function (k) { return entries[k]; }));
+    var recs = keys.map(function (k) { return entries[k]; });
+    await ingest(recs);
+    try { await shadowScore(recs); } catch (e) { console.warn('[apc] argus', e); }
     // Remove only after the IDB transaction above committed.
     await storageRemove(keys);
   }

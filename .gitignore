@@ -6,3 +6,5 @@ dist/
 /ml/.venv/
 __pycache__/
 /ml/report/
+/ml/export/
+/extension/model/

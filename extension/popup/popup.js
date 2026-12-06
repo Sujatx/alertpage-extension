@@ -6,7 +6,7 @@
  *   apa.pills             - entirely
  *   apa.rules             - the terms of the first category only
  *   apa.settings          - highlightEnabled, footerReshuffleEnabled,
- *                           monitorAutoSendEnabled, collectorEnabled, darkMode only
+ *                           monitorAutoSendEnabled, collectorEnabled, argusShadowEnabled, darkMode only
  *   apa.dataFeedSettings  - every field except syncEnabled
  *   apa.dispatcherId      - the "Your ID" box, only once she has typed in it (never by
  *                           load or Restore defaults)
@@ -48,6 +48,7 @@
     footerReshuffleEnabled: $('footerReshuffleEnabled'),
     monitorAutoSendEnabled: $('monitorAutoSendEnabled'),
     collectorEnabled: $('collectorEnabled'),
+    argusShadowEnabled: $('argusShadowEnabled'),
     collectorStatus: $('collectorStatus'),
     collectorHint: $('collectorHint'),
     dispatcherId: $('dispatcherId'),
@@ -115,6 +116,7 @@
         footerReshuffleEnabled: els.footerReshuffleEnabled.checked,
         monitorAutoSendEnabled: els.monitorAutoSendEnabled.checked,
         collectorEnabled: els.collectorEnabled.checked,
+        argusShadowEnabled: els.argusShadowEnabled.checked,
         darkMode: state.settings.darkMode === true
       });
       patch[DATA_FEED_KEY] = Object.assign({}, DF.DEFAULT_DATA_FEED_SETTINGS, stored[DATA_FEED_KEY] || {}, {
@@ -256,6 +258,7 @@
     // Defaults off, so read as `=== true` - see config/keywords.js.
     els.monitorAutoSendEnabled.checked = state.settings.monitorAutoSendEnabled === true;
     els.collectorEnabled.checked = state.settings.collectorEnabled !== false;
+    els.argusShadowEnabled.checked = state.settings.argusShadowEnabled !== false;
     renderThemeToggle();
 
     // syncTalkgroup and syncTimeRange default off - see config/data-feed-settings.js.
@@ -307,7 +310,7 @@
     if (area === 'local' && changes['apc.status']) { renderCollectorStatus(changes['apc.status'].newValue); }
   });
 
-  ['highlightEnabled', 'footerReshuffleEnabled', 'monitorAutoSendEnabled', 'collectorEnabled',
+  ['highlightEnabled', 'footerReshuffleEnabled', 'monitorAutoSendEnabled', 'collectorEnabled', 'argusShadowEnabled',
     'syncSource', 'syncCounty', 'syncTalkgroup', 'syncTimeRange'].forEach(function (id) {
     els[id].addEventListener('change', schedule);
   });

@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from leadml.evaluate import full_result
-from leadml.report import build_report, same_data
+from leadml.report import PALETTE, build_report, model_styles, same_data
 from leadml.tracking import write_run
 
 
@@ -64,3 +64,9 @@ def test_report_refuses_runs_on_the_test_benchmark(tmp_path):
     (runs / 'r.json').write_text(json.dumps(record), encoding='utf-8')
     with pytest.raises(SystemExit, match='held-out test'):
         build_report(runs, tmp_path / 'report', tmp_path / 'registry.json')
+
+
+def test_tuning_runs_do_not_use_up_model_colours():
+    tuning = {'kind': 'tuning', 'results': [{'model_id': f'setting {i}'} for i in range(len(PALETTE) + 3)]}
+    evaluation = {'kind': 'evaluation', 'results': [{'model_id': 'text'}]}
+    assert list(model_styles([evaluation, tuning])) == ['text']

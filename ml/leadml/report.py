@@ -215,6 +215,8 @@ def model_styles(runs: list[dict]) -> dict[str, tuple[str, str]]:
     """model_id -> (colour, marker), fixed by first appearance across all runs so colours never move."""
     styles, i = {}, 0
     for record in runs:
+        if record.get('kind') in ('tuning', 'recipe_comparison'):  # settings / recipe comparisons: not model colours
+            continue
         for res in record.get('results', []):
             m = res['model_id']
             if m in styles or res.get('removed_group') or res.get('variant'):  # ablation / feature-group variants: own figures

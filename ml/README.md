@@ -16,8 +16,8 @@ giant of Greek myth who never stopped watching: some eyes slept while others sta
 - **Candidate**: `argus-0.N` ("Argus 0.N"), one model recipe plus the run result that is its evidence.
   The first is Argus 0.1: Text + all context (TF-IDF word 1-2-grams + 8 context features, logistic
   regression), measured in run `2026-12-05T172614-003_context_features`. It uses the other dispatcher's
-  activity, which her browser cannot see, so it is a research result, not deployable. The deployable
-  baseline is Text + context (own activity only, same run); it is not registered yet.
+  activity, which the dispatcher's browser cannot see, so it is a research result, not deployable. The deployable
+  baseline is Argus (current), the text plus the dispatcher's own activity; it is not registered yet.
 - **Release**: `argus-N.M` from 1.0 on, a trained model registered from a clean commit with its file hash.
   None exist yet.
 

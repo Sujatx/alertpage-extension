@@ -36,7 +36,9 @@ def test_report_builds_from_records_and_never_overwrites_a_run(tmp_path, monkeyp
     assert (tmp_path / 'pred' / path.with_suffix('.npz').name).exists()
     out = build_report(runs, tmp_path / 'report')
     html = Path(out).read_text(encoding='utf-8')
-    assert html.count('<svg') >= 8 and 'Figure 1.' in html and '<script' not in html
+    assert (
+        html.count('<svg') >= 8 and 'Figure 1.' in html and html.count('<script') == 1 and 'id="argus-anim"' in html
+    )  # the one script is the pipeline animation
     monkeypatch.setattr('leadml.tracking.datetime', type('Frozen', (), {'now': staticmethod(lambda tz: _frozen(path))}))
     with pytest.raises(FileExistsError):
         write_run('001_x', snapshot, 'd1', {}, {}, runs)

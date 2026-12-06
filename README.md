@@ -11,7 +11,7 @@ Tools for a fire-station dispatcher who triages incident leads on AlertPage. Thr
 2. A **collection backend** that receives those records.
 3. A local **machine-learning** pipeline that learns, from the recorded decisions, which leads are noise
    (Mark As Duplicate, Do Not Send) and which need attention (Send Supervisor). Its first use will be to
-   flag or reorder likely noise in her view, never to hide it.
+   put a "likely spam" label on the lead heading, never to reorder or hide.
 
 AlertPage's own servers are not changed; everything runs in the browser, on our own Cloudflare Worker,
 or on a local laptop.

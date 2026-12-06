@@ -3,7 +3,7 @@
 Two kinds:
 - Lead features come from the lead's own page (its text and header), shown at opening.
 - Context features come from *other* leads opened strictly before `predicted_at`.
-  `visibility='own'` counts only leads the same dispatcher opened (what her extension could know);
+  `visibility='own'` counts only leads the same dispatcher opened (what the dispatcher's extension could know);
   `visibility='all'` counts leads opened by either dispatcher, by event time (the ideal shared view);
   `visibility='received'` adds the other dispatcher's openings only once the server had received them,
   CLOCK_MARGIN_MS before `predicted_at` (what a server-assisted extension could know; uploads run late).

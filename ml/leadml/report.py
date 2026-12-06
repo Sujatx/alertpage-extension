@@ -33,6 +33,7 @@ from leadml.config import (  # noqa: E402
     TEST_START,
     VALIDATION_START,
 )
+from leadml.pipeline_animation import ANIMATION_CSS, ANIMATION_HTML  # noqa: E402
 from leadml.registry import load_registry, role  # noqa: E402
 
 # Earthy hues on the dark surface: teal, ochre, sage, dusty rose, terracotta. Checked with the dataviz
@@ -45,15 +46,15 @@ BG, INK, MUTED, GRID, BASELINE_COLOR = '#191919', '#ECE7DE', '#9C968C', '#2F2C29
 SEQUENTIAL = LinearSegmentedColormap.from_list('teal', ['#232120', PALETTE[0]])  # one hue, dark to bright
 LABELS = {  # model_id -> plain name in figures and tables; build_report adds registry candidates (argus-0.1 -> Argus 0.1)
     'always_noise': 'Always junk',
-    'text': 'Text',
-    'context_own': 'Context only',
-    'context_all': "Context only, both dispatchers'",
-    'text+context_own': 'Text + context',
-    'text+context_all': "Text + both dispatchers' context",
-    'text+context_received': 'Text + server-relayed context',
+    'text': 'Argus without context',
+    'context_own': 'Argus without text',
+    'context_all': "Argus without text, everyone's leads",
+    'text+context_own': 'Argus (current)',
+    'text+context_all': "Argus, everyone's leads",
+    'text+context_received': 'Argus, leads relayed from the server',
 }
 CANDIDATE_RECIPES: dict[str, str] = {}  # candidate id -> recipe model_id, filled by build_report
-RESEARCH_ONLY = ('context_all', 'context_received')  # inputs her browser cannot see: shown with a dagger, never as an option
+RESEARCH_ONLY = ('context_all', 'context_received')  # inputs the dispatcher's browser cannot see: shown with a dagger, never as an option
 DEPLOYABLE = 'text+context_own'  # the main story's model when its results exist
 GROUP_LABELS = {
     'text': 'text',
@@ -215,7 +216,7 @@ def model_styles(runs: list[dict]) -> dict[str, tuple[str, str]]:
     """model_id -> (colour, marker), fixed by first appearance across all runs so colours never move."""
     styles, i = {}, 0
     for record in runs:
-        if record.get('kind') in ('tuning', 'recipe_comparison'):  # settings / recipe comparisons: not model colours
+        if record.get('kind') in ('tuning', 'recipe_comparison', 'drift_check'):  # settings / recipe comparisons: not model colours
             continue
         for res in record.get('results', []):
             m = res['model_id']
@@ -505,7 +506,7 @@ def fig_confusion(results: dict, model: str) -> tuple[str, str]:
     fig.tight_layout()
     caption = (
         f'What {escape(display_name(model))} would do at three cut-offs: keep all, 99% or 95% of important leads. Rows are '
-        "her decision, columns the model's; each cell gives the count and its share of the row. An important lead in the "
+        "the dispatcher's decision, columns the model's; each cell gives the count and its share of the row. An important lead in the "
         '"Clear" column is a false negative: an important lead classified as junk. Cut-offs are chosen on these same leads.'
     )
     return _svg(fig), caption
@@ -633,7 +634,7 @@ def fig_feature_groups(record: dict) -> tuple[str, str]:
     fig.tight_layout()
     caption = (
         f'Experiment 006 (research only, built on the Argus 0.1 recipe, {escape(display_name(base))}): the change in ranking '
-        'score when repeat-detection inputs are added, alone and together, and when the context is rebuilt from her own or '
+        "score when repeat-detection inputs are added, alone and together, and when the context is rebuilt from the dispatcher's own or "
         'server-relayed activity. ' + verdict
     )
     return _svg(fig), caption
@@ -921,7 +922,7 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR, registry
         raise SystemExit('a run on the held-out test benchmark is in ml/runs: the development report never shows test results')
     styles = model_styles(runs)
     for c in registry['candidates']:
-        LABELS[c['id']] = c['name']
+        LABELS[c['id']] = c['name'] + (", uses the other dispatcher's data" if research_only(c['model_id']) else '')
         CANDIDATE_RECIPES[c['id']] = c['model_id']
         if c['model_id'] in styles:
             styles[c['id']] = styles[c['model_id']]  # a candidate keeps its recipe's colour and marker
@@ -990,12 +991,20 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR, registry
         + cards(
             card('file-text', 'Reads the lead', 'The transcript and fields shown on the lead screen.'),
             card('activity', 'Checks recent activity', 'Whether a similar lead, from the same source or the same county and '
-                 'category, came in shortly before, as seen in her own browser.'),
-            card('sort', 'Reorders, never hides', 'Low-scoring leads can move down the list or be flagged. Every lead stays visible.'),
+                 'category, came in shortly before, as seen in the dispatcher\'s own browser.'),
+            card('sort', 'Labels, never hides', 'A lead that looks like spam gets a "likely spam" label on its heading. Nothing is reordered or hidden.'),
         )
-        + '<p>Two versions are compared. <b>Text</b> reads the lead only. <b>Text + context</b> reads the lead and relevant '
-        'recent activity. Both use only information her browser can access.</p>'
+        + '<p>Two versions are compared. <b>Argus without context</b> reads the lead text only. <b>Argus (current)</b> reads the text and relevant '
+        'recent activity. Both use only information the dispatcher\'s browser can access.</p>'
     )  # fmt: skip
+    figure(
+        'How Argus scores one lead',
+        (
+            ANIMATION_HTML,
+            'One lead from text to label. The weights and leads are invented for illustration. The real model learns its '
+            'weights from past dispositions, one per word or word pair and one per context item.',
+        ),
+    )
 
     # 3. How well it ranks
     section('3', 'How well it ranks leads')
@@ -1014,7 +1023,7 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR, registry
             )
         )  # fmt: skip
     parts.append(
-        f'<p class="lead">{name} is the best model her browser can run. Both measures below come from leads it never saw '
+        f'<p class="lead">{name} is the best model the dispatcher\'s browser can run. Both measures below come from leads it never saw '
         'while learning.</p><div class="defs">'
         f'<div><dfn>Ranking score (AP)</dfn>how well the model ranks important leads above junk. 1.0 is perfect; guessing '
         f'scores about {chance:.2f}.</div>'
@@ -1030,7 +1039,7 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR, registry
             else f'Repeat-detection inputs helped in both periods ({escape(", ".join(useful))}) but are not adopted yet.'
         )
     notes += [
-        escape(c['name']) + ", the registered candidate, also uses the other dispatcher's activity, which her browser cannot "
+        escape(c['name']) + ", the registered candidate, also uses the other dispatcher's activity, which the dispatcher's browser cannot "
         'see, so it stays a research result.'
         for c in registry['candidates']
         if research_only(c['id']) and any((c['id'], s, 'eval') in results for s in slices)
@@ -1079,8 +1088,8 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR, registry
     ]  # fmt: skip
     if main_model == DEPLOYABLE:
         limits.append(
-            card('database', 'Activity is not stored yet', 'Her browser sees the recent activity the model needs but does not '
-                 'keep it. A local 24-hour store has to be built before Text + context can run live.', 'caution')
+            card('database', 'Activity is not stored yet', 'The dispatcher\'s browser sees the recent activity the model needs but does not '
+                 'keep it. A local 24-hour store has to be built before Argus (current) can run live.', 'caution')
         )  # fmt: skip
     if test:
         w = test['definition']['window_utc']
@@ -1096,16 +1105,16 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR, registry
     # 6. Next step
     section('6', 'Next step')
     parts.append(
-        card('arrow', 'Make Text + context ready to run', 'Decide which model to carry forward as the next candidate, build the '
+        card('arrow', 'Make Argus (current) ready to run', 'Decide which model to carry forward as the next candidate, build the '
              "local activity store in the extension, then freeze the model and test it once on the held-back leads. Its first "
-             'use will be to flag or reorder likely junk, never to hide it.')
+             'use will be a "likely spam" label on the lead heading, never reordering or hiding.')
     )  # fmt: skip
     section(None)
 
     # Appendix
     parts.append(
         '<div class="appendix-head"><p class="kicker">Appendix</p><h2>Details and earlier experiments</h2></div>'
-        + card('flask', '† Research only', "Models marked † use the other dispatcher's activity, which her browser cannot see. "
+        + card('flask', '† Research only', "Models marked † use the other dispatcher's activity, which the dispatcher's browser cannot see. "
                'They are kept to explain earlier experiments, including Argus 0.1, and are not deployment options.', 'quiet')
     )  # fmt: skip
     section('A', 'All models compared')
@@ -1176,12 +1185,12 @@ def build_report(runs_dir: Path = RUNS_DIR, out_dir: Path = REPORT_DIR, registry
     checks = ' and '.join(escape(period(s)) for s in slices)
     html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Argus: sorting important leads from junk</title><style>{CSS}</style></head>
+<title>Argus: sorting important leads from junk</title><style>{CSS}{ANIMATION_CSS}</style></head>
 <body><main>
 <header>
 <p class="kicker">{escape(registry['family']['name'])} · Progress report</p>
 <h1>Sorting important leads<br>from junk</h1>
-<p class="subtitle">A model that helps a fire dispatcher see first the leads that need a supervisor, and move the junk down the list.</p>
+<p class="subtitle">A model that helps a fire dispatcher see first the leads that need a supervisor, and label the junk.</p>
 <p class="meta">Measured on {n_all:,} past leads: {checks}</p>
 </header>
 {''.join(parts)}

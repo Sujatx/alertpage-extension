@@ -65,7 +65,7 @@
   function readStorage() {
     return new Promise(function (resolve) {
       try {
-        chrome.storage.local.get([RULES_KEY, SETTINGS_KEY, PILLS_KEY, DATA_FEED_KEY, 'apa.counters'], function (got) {
+        chrome.storage.local.get([RULES_KEY, SETTINGS_KEY, PILLS_KEY, DATA_FEED_KEY, 'apa.counters', 'apa.dispatcherId'], function (got) {
           if (chrome.runtime.lastError) { resolve({}); return; }
           resolve(got || {});
         });
@@ -643,21 +643,10 @@
     label.dataset.apaPills = '1';
     label.classList.add('apa-notes-label-row');
 
-    // The 'userID' pill ships with a literal "AP***" placeholder rather than a real
-    // handle - nudge a first-time user to replace it (in the toolbar popup) instead
-    // of leaving them to click it, get "AP***" in Internal Notes, and wonder why.
-    // Only shown while the text is still that placeholder; editing it in the popup
-    // removes the tooltip along with the reason for it.
-    var defaultPill = (PC.DEFAULT_PILLS || []).filter(function (p) { return p.id === 'userID'; })[0];
-    var userIdPlaceholder = defaultPill ? defaultPill.text : null;
-
     var row = el('span', 'apa-notes-pills');
     for (var i = 0; i < pills.length; i++) {
       (function (pill) {
         var btn = button('apa-pill', pill.text);
-        if (pill.id === 'userID' && userIdPlaceholder && pill.text === userIdPlaceholder) {
-          btn.title = 'Set your AP ID in the toolbar settings (click the extension icon) to use this pill.';
-        }
         btn.addEventListener('click', function () {
           textarea.value = pill.text;
           APA.collector && APA.collector.ext('notes_pill', 'internal_notes', pill.text);
@@ -916,7 +905,10 @@
     }
     try { renderCounters(stored[COUNT_KEY], false); } catch (err) { warn('counters', err); }
     try {
-      var pills = NOTES.normalizePills ? NOTES.normalizePills(stored[PILLS_KEY], PC.DEFAULT_PILLS) : (PC.DEFAULT_PILLS || []);
+      // The ID pill comes from "Your ID" (apa.dispatcherId), then the free-text pills.
+      var idText = NOTES.idPillText(stored['apa.dispatcherId']);
+      var pills = NOTES.freeTextPills(NOTES.normalizePills(stored[PILLS_KEY], PC.DEFAULT_PILLS), stored['apa.dispatcherId']);
+      if (idText) { pills.unshift({ id: 'dispatcherId', text: idText }); }
       enhanceNotesPills(pills);
     } catch (err) { warn('notes pills', err); }
   }

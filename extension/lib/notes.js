@@ -29,8 +29,27 @@
     return out.length ? out : fallback.slice();
   }
 
+  /** The ID pill's text: apa.dispatcherId uppercased ('ap318' -> 'AP318'), or null when empty. */
+  function idPillText(dispatcherId) {
+    var id = typeof dispatcherId === 'string' ? dispatcherId.trim().toUpperCase() : '';
+    return id || null;
+  }
+
+  /**
+   * Stored pills minus the old ID pill (id 'userID', or text equal to the dispatcher ID):
+   * the ID now lives only in apa.dispatcherId, so it must not be shown twice.
+   */
+  function freeTextPills(pills, dispatcherId) {
+    var me = idPillText(dispatcherId);
+    return (pills || []).filter(function (p) {
+      return p.id !== 'userID' && !(me && String(p.text).trim().toUpperCase() === me);
+    });
+  }
+
   var api = {
-    normalizePills: normalizePills
+    normalizePills: normalizePills,
+    idPillText: idPillText,
+    freeTextPills: freeTextPills
   };
 
   root.APA = root.APA || {};

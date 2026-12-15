@@ -300,7 +300,11 @@
       state.settings = Object.assign({}, K.DEFAULT_SETTINGS, stored[SETTINGS_KEY] || {});
       state.dataFeed = Object.assign({}, DF.DEFAULT_DATA_FEED_SETTINGS, stored[DATA_FEED_KEY] || {});
       state.rules = HL.normalizeRules(stored[RULES_KEY], K.DEFAULT_RULES);
-      state.pills = NOTES.normalizePills(stored[PILLS_KEY], PC.DEFAULT_PILLS);
+      // The ID lives only in "Your ID"; the old ID pill is dropped from the list (and from
+      // storage on the next write, scheduled below).
+      var normalized = NOTES.normalizePills(stored[PILLS_KEY], PC.DEFAULT_PILLS);
+      state.pills = NOTES.freeTextPills(normalized, els.dispatcherId.value);
+      if (state.pills.length !== normalized.length) { schedule(); }
       renderAll();
       renderCollectorStatus(stored['apc.status']);
     });

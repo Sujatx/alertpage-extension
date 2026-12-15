@@ -53,6 +53,17 @@
       "css": ["content/working-screen.css"]
     },
     {
+      "matches": ["https://dispatch.alertpage.net/web/add-alert/*"],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "js": [
+        "config/selectors.js",
+        "lib/notes.js",
+        "content/add-alert.js"
+      ],
+      "css": ["content/working-screen.css"]
+    },
+    {
       "matches": ["https://ap-portal.alertpage.net/data_feed*"],
       "run_at": "document_idle",
       "all_frames": false,

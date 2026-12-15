@@ -411,6 +411,22 @@ describe('normalizePills', function () {
   });
 });
 
+describe('ID pill from dispatcherId', function () {
+  it('uppercases the saved ID, null when empty or missing', function () {
+    eq(NOTES.idPillText('ap318'), 'AP318');
+    eq(NOTES.idPillText('  ap9 '), 'AP9');
+    eq(NOTES.idPillText(''), null);
+    eq(NOTES.idPillText(undefined), null);
+  });
+
+  it('drops the old ID pill by id or by matching text, keeps the rest', function () {
+    var pills = [{ id: 'dup', text: 'dup' }, { id: 'AP422', text: 'AP318' }, { id: 'custom-1', text: 'hazmat' }];
+    eq(NOTES.freeTextPills(pills, 'ap318').map(function (p) { return p.text; }).join(), 'dup,hazmat');
+    eq(NOTES.freeTextPills([{ id: 'userID', text: 'AP***' }, { id: 'dup', text: 'dup' }], '').length, 1);
+    eq(NOTES.freeTextPills(pills, undefined).length, 3);
+  });
+});
+
 describe('default pills', function () {
   it('has unique pill ids', function () {
     var ids2 = PC.DEFAULT_PILLS.map(function (p) { return p.id; });

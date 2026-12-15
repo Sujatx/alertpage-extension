@@ -149,6 +149,7 @@ h2, summary {
 .id-input {
   width: 90px; padding: 2px 4px;
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
+  text-transform: uppercase; /* display only; the stored ID stays lowercase (collector contract) */
 }
 .minutes input {
   width: 42px; padding: 2px 4px; text-align: right;

@@ -9,6 +9,23 @@
   var APA = window.APA || {};
   var S = APA.selectors || {};
 
+  // Send Supervisor -> "<county> sent" in the chat. The page's own inline onclick runs first
+  // (checkFormData, then it disables the buttons and submits), so a disabled button means
+  // the alert really went out; an enabled one means validation failed - send nothing.
+  var sendBtn = document.querySelector('#send-supervisor-btn');
+  if (sendBtn) {
+    sendBtn.addEventListener('click', function () {
+      if (!sendBtn.disabled) { return; }
+      var county = document.querySelector('#countyname');
+      var text = APA.notes.countyChatText(county && county.value);
+      var input = document.querySelector((S.chatInput && S.chatInput.sel) || '#chat-text-box-1');
+      var send = document.querySelector((S.chatSendButton && S.chatSendButton.sel) || '#msg-submit-1');
+      if (!text || !input || !send) { return; }
+      input.value = text;
+      send.click();
+    });
+  }
+
   chrome.storage.local.get('apa.dispatcherId', function (got) {
     if (chrome.runtime.lastError) { return; }
     var text = APA.notes.idPillText(got['apa.dispatcherId']);

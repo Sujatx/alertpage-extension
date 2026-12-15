@@ -46,7 +46,19 @@
     });
   }
 
+  /**
+   * Chat text sent with Send Supervisor: the county's first word if it has 2 words
+   * ("Fulton County" -> "Fulton sent"), else its first 2 words ("St Louis County" ->
+   * "St Louis sent"); one word is used as is. Null when empty.
+   */
+  function countyChatText(county) {
+    var words = String(county || '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) { return null; }
+    return words.slice(0, words.length === 2 ? 1 : 2).join(' ') + ' sent';
+  }
+
   var api = {
+    countyChatText: countyChatText,
     normalizePills: normalizePills,
     idPillText: idPillText,
     freeTextPills: freeTextPills

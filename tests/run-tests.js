@@ -427,6 +427,21 @@ describe('ID pill from dispatcherId', function () {
   });
 });
 
+describe('countyChatText', function () {
+  it('1 word: as is; 2 words: first word; 3+ words: first 2', function () {
+    eq(NOTES.countyChatText('Greene'), 'Greene sent');
+    eq(NOTES.countyChatText('Fulton County'), 'Fulton sent');
+    eq(NOTES.countyChatText('St Louis County'), 'St Louis sent');
+    eq(NOTES.countyChatText('St Louis City County'), 'St Louis sent');
+  });
+  it('ignores extra spaces; empty gives null', function () {
+    eq(NOTES.countyChatText('  Fulton   County '), 'Fulton sent');
+    eq(NOTES.countyChatText('   '), null);
+    eq(NOTES.countyChatText(''), null);
+    eq(NOTES.countyChatText(undefined), null);
+  });
+});
+
 describe('default pills', function () {
   it('has unique pill ids', function () {
     var ids2 = PC.DEFAULT_PILLS.map(function (p) { return p.id; });

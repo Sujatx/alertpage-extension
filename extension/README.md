@@ -13,7 +13,7 @@ links each lead straight through to the matching Data Feed search.
 - **Jurisdiction auto-fill** from City, closing a gap in AlertPage's own address autocomplete
 - **Reworked footer buttons** making it intuitive
 - **Monitor button** that fills (or, opt-in, sends) the chat with `/m <county>` in one click
-- **Add Alert page** — your ID pill next to Internal Notes, and **Send Supervisor** posts `<county> sent` (first word of a 2-word county, else first 2 words) to the chat
+- **Add Alert page** — Jurisdiction auto-fill from City, your ID pill next to Internal Notes, and **Send Supervisor** posts `<county> sent` (first word of a 2-word county, else first 2 words) to the chat
 - **Data Feed link** that opens the Data Feed pre-filtered to a lead's system, county, and time window, reusing one tab across leads
 - **Collector** — passively records what you see and do on the Working Screen and uploads it, so the team's workflow can be measured. It never clicks or submits anything for you.
 

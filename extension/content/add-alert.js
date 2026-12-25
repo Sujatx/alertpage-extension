@@ -26,6 +26,21 @@
     });
   }
 
+  // City -> Jurisdiction, as on the Working Screen. Polled because AlertPage fills City with
+  // jQuery .val(), which fires no event. Writes only when City changes, so a hand-typed
+  // Jurisdiction stays; never blanks it.
+  var city = document.querySelector((S.cityName && S.cityName.sel) || '#cityname');
+  var jurisdiction = document.querySelector((S.jurisdiction && S.jurisdiction.sel) || '#jurisdiction');
+  if (city && jurisdiction) {
+    var lastCity = null;
+    setInterval(function () {
+      var value = city.value.trim();
+      if (value === lastCity) { return; }
+      lastCity = value;
+      if (value) { jurisdiction.value = value; }
+    }, 500);
+  }
+
   chrome.storage.local.get('apa.dispatcherId', function (got) {
     if (chrome.runtime.lastError) { return; }
     var text = APA.notes.idPillText(got['apa.dispatcherId']);

@@ -1,6 +1,6 @@
 /*
  * Add Alert page: the ID pill (from "Your ID", apa.dispatcherId) next to the Internal
- * Notes label, as on the Working Screen. Only that pill; no collector, nothing else.
+ * Notes label, City -> Jurisdiction, and on Send Supervisor a counter and the chat message.
  * DOM read live 2026-12-15: div.form-group > label.control-label + textarea#internal-notes.
  */
 (function () {
@@ -14,8 +14,36 @@
   // the alert really went out; an enabled one means validation failed - send nothing.
   var sendBtn = document.querySelector('#send-supervisor-btn');
   if (sendBtn) {
+    // How many alerts were sent, on the button itself; every open Add Alert tab shows the same.
+    var COUNT_KEY = 'apa.counters';
+    var count = null;
+    var badge = document.createElement('span');
+    badge.className = 'apa-count';
+    var showCount = function () {
+      var n = APA.counters.visible(count, Date.now());
+      badge.textContent = n;
+      badge.classList.toggle('apa-count-zero', n === 0);
+    };
+    showCount();
+    sendBtn.appendChild(badge);
+    setInterval(showCount, 60000);   // so an idle tab drops back to 0 after the reset time
+    chrome.storage.local.get(COUNT_KEY, function (got) {
+      if (chrome.runtime.lastError) { return; }
+      count = got[COUNT_KEY];
+      showCount();
+    });
+    chrome.storage.onChanged.addListener(function (changes, area) {
+      if (area !== 'local' || !changes[COUNT_KEY]) { return; }
+      count = changes[COUNT_KEY].newValue;
+      showCount();
+    });
+
     sendBtn.addEventListener('click', function () {
       if (!sendBtn.disabled) { return; }
+      // One write from the copy in hand: the page is about to unload, too late to read first.
+      count = APA.counters.addSent(count, Date.now());
+      chrome.storage.local.set({ [COUNT_KEY]: count });
+      showCount();
       var county = document.querySelector('#countyname');
       var text = APA.notes.countyChatText(county && county.value);
       var input = document.querySelector((S.chatInput && S.chatInput.sel) || '#chat-text-box-1');

@@ -1,46 +1,22 @@
 /*
- * Pure helpers for the daily disposition counters on the footer buttons. No DOM,
- * no chrome.* - shared by the content scripts and tests/run-tests.js.
- * State shape: { do_not_send, send_supervisor, mark_as_duplicate, lastAt }.
- * Resets after RESET_MS with no counted disposition (not at a clock time).
+ * Pure rules for the Send Supervisor counter on Add Alert. No DOM, no chrome.* -
+ * shared by content/add-alert.js and tests/run-tests.js.
+ * State: { sent, lastAt }. Starts again after RESET_MS with nothing sent (not at a clock time).
  */
 (function (root) {
   'use strict';
 
-  var ACTIONS = ['do_not_send', 'send_supervisor', 'mark_as_duplicate'];
   var RESET_MS = 3 * 60 * 60 * 1000;
 
-  function zero() {
-    return { do_not_send: 0, send_supervisor: 0, mark_as_duplicate: 0, lastAt: null };
-  }
-
-  /** The counts to show at `now`: zeros if state is missing/malformed or older than RESET_MS. */
+  /** The count to show at `now`: 0 if the state is missing, malformed or older than RESET_MS. */
   function visible(state, now) {
-    if (!state || typeof state !== 'object' || typeof state.lastAt !== 'number' || !isFinite(state.lastAt)) { return zero(); }
-    if (now - state.lastAt > RESET_MS) { return zero(); }
-    var out = { lastAt: state.lastAt };
-    ACTIONS.forEach(function (a) {
-      var n = state[a];
-      out[a] = (typeof n === 'number' && isFinite(n) && n > 0) ? Math.floor(n) : 0;
-    });
-    return out;
+    if (!state || !(state.sent > 0) || !(now - state.lastAt <= RESET_MS)) { return 0; }
+    return state.sent;
   }
 
-  /** New state after a confirmed disposition. Unknown action: normalised, lastAt not bumped. */
-  function applyConfirmed(state, action, now) {
-    var v = visible(state, now);
-    if (ACTIONS.indexOf(action) < 0) { return v; }
-    v[action] += 1;
-    v.lastAt = now;
-    return v;
-  }
+  function addSent(state, now) { return { sent: visible(state, now) + 1, lastAt: now }; }
 
-  var api = {
-    ACTIONS: ACTIONS,
-    RESET_MS: RESET_MS,
-    visible: visible,
-    applyConfirmed: applyConfirmed
-  };
+  var api = { RESET_MS: RESET_MS, visible: visible, addSent: addSent };
 
   root.APA = root.APA || {};
   root.APA.counters = api;

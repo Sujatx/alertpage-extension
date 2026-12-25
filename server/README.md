@@ -1,9 +1,11 @@
 # apc-ingest
 
+**Closed since 2026-12-15:** `POST /v1/events:batch` answers `410 collection_stopped` and the cron is off. The rest of this file describes how it worked.
+
 Cloudflare Worker + D1 that receives the extension's collector batches (`POST /v1/events:batch`),
 stores them idempotently, and runs a daily cron (reconcile outcomes, daily counts, 90-day purge).
-Contract values come from `extension/config/collector-settings.js` and `extension/lib/collect-canon.js`
-(bundled by wrangler, no copies). No dependencies, no package.json.
+Contract values are in `src/collector-settings.js` and `src/collect-canon.js`; the extension's side was removed on
+2026-12-25 and is in git history (last commit with it: `6fc283a`). No dependencies, no package.json.
 
 Layout: `src/index.js` (ingest), `src/cron.js`, `src/report.js`, `migrations/`, `test/` (end-to-end), `ops/health.mjs`.
 
@@ -23,7 +25,7 @@ Needs `server/.dev.vars` with `HMAC_SECRET=anything` (git-ignored).
     npx wrangler secret put HMAC_SECRET                     # long random string; losing it re-pseudonymises chat authors
     npx wrangler deploy
 
-Then put the printed `*.workers.dev` URL in `ENDPOINT` in `extension/config/collector-settings.js`.
+Then put the printed `*.workers.dev` URL in `ENDPOINT` in `src/collector-settings.js`.
 The Worker answers 500 `server_misconfigured` until `HMAC_SECRET` is set.
 
 ## Health

@@ -700,7 +700,7 @@ html[data-apa-theme="dark"] button.apa-monitor-button--active:focus {
   border-color: #388e3c !important;
 }
 
-/* Footer disposition counters (inside the button, after its label) */
+/* Send Supervisor counter on Add Alert (inside the button, after its label) */
 .apa-count {
   display: inline-block;
   margin-left: 6px;
@@ -714,10 +714,3 @@ html[data-apa-theme="dark"] button.apa-monitor-button--active:focus {
   vertical-align: middle;
 }
 .apa-count-zero { opacity: .55; }
-.apa-count-win {
-  display: inline-grid;
-  height: 18px;
-  overflow: hidden;
-  vertical-align: top;
-}
-.apa-count-win > span { grid-area: 1 / 1; text-align: center; }

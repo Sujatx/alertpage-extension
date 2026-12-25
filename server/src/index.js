@@ -1,7 +1,6 @@
 // apc-ingest: POST /v1/events:batch (docs/architecture/ingestion-pipeline.md, ADR-0014/0015/0016).
-// Contract values come from the extension's shared files so client and server cannot disagree.
-import C from '../../extension/config/collector-settings.js';
-import canon from '../../extension/lib/collect-canon.js';
+import C from './collector-settings.js';
+import canon from './collect-canon.js';
 import { runCron } from './cron.js';
 import { report } from './report.js';
 

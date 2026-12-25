@@ -1,7 +1,6 @@
 /*
- * Collector wire contract and limits. Pure data, shared by the content scripts, the
- * service worker, tests/run-tests.js and the Worker in server/ (imported there via esbuild),
- * so client and server can never disagree on a cap or an event type.
+ * Collector wire contract and limits, used by the Worker and its test. The extension's collector, which
+ * shared this file, was removed 2026-12-25 (git history, 6fc283a).
  *
  * Design: docs/architecture/event-schema-v1.md (rev 4), ingestion-pipeline.md, ADR-0014, ADR-0016.
  */

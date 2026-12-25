@@ -10,8 +10,8 @@ import { rmSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import C from '../../extension/config/collector-settings.js';
-import canon from '../../extension/lib/collect-canon.js';
+import C from '../src/collector-settings.js';
+import canon from '../src/collect-canon.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MAIN = 'http://127.0.0.1:8787', HARNESS = 'http://127.0.0.1:8788';

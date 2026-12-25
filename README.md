@@ -13,6 +13,9 @@ Tools for a fire-station dispatcher who triages incident leads on AlertPage. Thr
    (Mark As Duplicate, Do Not Send) and which need attention (Send Supervisor). Its first use will be to
    put a "likely spam" label on the lead heading, never to reorder or hide.
 
+Collection ended on 15 December 2026: the backend rejects uploads and the collector was removed from the
+extension. Parts 2 and 3 are kept as an archive.
+
 AlertPage's own servers are not changed; everything runs in the browser, on our own Cloudflare Worker,
 or on a local laptop.
 

@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
   "name": "AlertPage Working Screen Assist",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "description": "Readability, Accessibility and Data Feed sync for AlertPage.",
-  "permissions": ["storage", "alarms"],
+  "permissions": ["storage", "alarms", "offscreen"],
   "host_permissions": [
     "https://dispatch.alertpage.net/*",
     "https://ap-portal.alertpage.net/*",
-    "https://apc-ingest.sujat.workers.dev/*"
+    "https://compute.mithraslabs.ai/*"
   ],
   "background": { "service_worker": "background.js" },
   "icons": {
@@ -28,6 +28,12 @@
   },
   "content_scripts": [
     {
+      "matches": ["https://dispatch.alertpage.net/*", "https://ap-portal.alertpage.net/*", "https://compute.mithraslabs.ai/*"],
+      "run_at": "document_start",
+      "all_frames": false,
+      "js": ["lib/idle.js", "content/activity.js"]
+    },
+    {
       "matches": ["https://dispatch.alertpage.net/web/working-queue/*"],
       "run_at": "document_idle",
       "all_frames": false,
@@ -39,16 +45,8 @@
         "lib/parse-lead.js",
         "lib/highlight.js",
         "lib/notes.js",
-        "lib/counters.js",
         "lib/lead-feed.js",
-        "config/collector-settings.js",
-        "lib/collect-canon.js",
-        "lib/collect-envelope.js",
-        "lib/collect-redact.js",
-        "lib/collect-chat.js",
-        "collector/hooks.js",
-        "content/working-screen.js",
-        "collector/observe-working-screen.js"
+        "content/working-screen.js"
       ],
       "css": ["content/working-screen.css"]
     },
@@ -59,6 +57,7 @@
       "js": [
         "config/selectors.js",
         "lib/notes.js",
+        "lib/counters.js",
         "content/add-alert.js"
       ],
       "css": ["content/working-screen.css"]

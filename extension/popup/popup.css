@@ -3,8 +3,6 @@
  * should carry a raw hex value.
  *
  * Layout choices, for whoever changes this next:
- *   - Two always-visible groups for the switches she flips; the two long editable lists
- *     (keywords, pills) fold away so the panel opens short (progressive disclosure).
  *   - One quiet surface, hairline dividers between rows, no card-per-section borders:
  *     fewer boxes means less for the eye to parse.
  *   - Red only appears on hover or on the armed "Restore defaults" - not on every row.
@@ -18,7 +16,6 @@
   --bg: #ffffff;
   --line: #e7e9ed;
   --hover: #f3f4f6;
-  --chip: #eef1f5;
 
   --text: #1f2328;
   --muted: #6b7280;
@@ -48,7 +45,6 @@ html[data-apa-theme="dark"] {
   --bg: #1a1d22;
   --line: #2b3038;
   --hover: #242931;
-  --chip: #2a3039;
 
   --text: #e6edf3;
   --muted: #9ca3af;
@@ -77,7 +73,7 @@ body {
   font: var(--font);
 }
 
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* ---- header: title, save confirmation, theme ---- */
@@ -103,7 +99,7 @@ button, input { font: inherit; color: inherit; }
 .group { padding: 6px 0; border-top: 1px solid var(--line); }
 .head + .group { border-top: 0; }
 
-h2, summary {
+h2 {
   margin: 4px 0 2px;
   font-size: 11px;
   font-weight: 600;
@@ -142,76 +138,25 @@ h2, summary {
 .switch input:checked + .slider::before { transform: translateX(12px); }
 .switch input:focus-visible + .slider { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ---- time window minutes: sits beside its own switch, dims when that is off ---- */
+/* ---- alarm minutes: dim when the alarm is off ---- */
 
 .minutes { display: inline-flex; align-items: center; gap: 3px; color: var(--muted); font-size: 12px; }
 .minutes.off { opacity: .45; }
 .id-input {
   width: 90px; padding: 2px 4px;
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
-  text-transform: uppercase; /* display only; the stored ID stays lowercase (collector contract) */
+  text-transform: uppercase; /* display only; the stored ID stays lowercase */
+}
+.minutes select {
+  padding: 2px 4px; color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
 }
 .minutes input {
   width: 42px; padding: 2px 4px; text-align: right;
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
 }
 
-/* ---- foldable lists ---- */
-
-.fold summary {
-  display: flex; align-items: center; gap: 6px;
-  min-height: 26px; cursor: pointer; list-style: none;
-}
-.fold summary::-webkit-details-marker { display: none; }
-.fold summary::after {
-  content: ""; width: 6px; height: 6px; margin-right: 4px;
-  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-  transform: rotate(-45deg); transition: transform .15s ease;
-}
-.fold[open] summary::after { transform: rotate(45deg); }
-.fold summary:hover { color: var(--text); }
-
-.count {
-  min-width: 18px; padding: 0 6px; border-radius: var(--radius-pill);
-  background: var(--chip); color: var(--muted);
-  font-size: 11px; text-align: center; letter-spacing: 0;
-}
-
 .hint { margin: 4px 0 2px; color: var(--muted); font-size: 11px; }
-
-/* Keywords as chips: one line holds several, where one input per row held one. */
-.chips {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
-  max-height: 168px; overflow-y: auto;
-  padding: 4px; border: 1px solid var(--line); border-radius: var(--radius);
-  cursor: text;
-}
-.chip {
-  display: inline-flex; align-items: center; gap: 2px;
-  padding: 1px 2px 1px 8px; border-radius: var(--radius-pill);
-  background: var(--chip); font-size: 12px;
-}
-.chips input {
-  flex: 1 1 70px; min-width: 70px;
-  padding: 2px 4px; border: 0; background: transparent; outline: none;
-}
-
-.x-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 18px; height: 18px; padding: 0;
-  border: 0; border-radius: var(--radius-pill);
-  background: transparent; color: var(--muted); cursor: pointer;
-  font-size: 14px; line-height: 1;
-}
-.x-btn:hover { background: var(--danger-bg); color: var(--danger); }
-
-/* Pills keep an editable text box each - their text is edited in place, not re-typed. */
-.pill-row { display: flex; align-items: center; gap: 4px; margin: 4px 0; }
-.pill-row input {
-  flex: 1 1 auto; min-width: 0; padding: 4px 6px;
-  border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
-}
-.pill-row .x-btn { width: 24px; height: 24px; border-radius: var(--radius); }
 
 .text-btn {
   padding: 4px 6px; margin: 0 -6px;
@@ -238,7 +183,7 @@ h2, summary {
 
 /* ---- scrollbars ---- */
 
-html, .chips { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+html { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: var(--radius-pill); }

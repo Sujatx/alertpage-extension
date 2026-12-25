@@ -1,15 +1,15 @@
 /*
- * Service worker. Two jobs: the /get_systems fetch, and pointing the Data Feed link at
- * the right tab.
+ * Service worker. Two jobs here: the /get_systems fetch, and pointing the Data Feed link at
+ * the right tab. The inactivity alarm with its session refresh (idle/watch.js) is loaded below.
  *
  * The toolbar button is handled entirely by action.default_popup (popup/popup.html),
  * so there is no onClicked listener here - Chrome never fires chrome.action.onClicked
  * once a default_popup is set, so one would be dead code that looks alive.
  *
- * THE ONE NETWORK CALL THIS EXTENSION MAKES: a read-only GET to AlertPage's own
- * ap-portal host for /get_systems (agreed 2026-09-02) - turns a lead's feed string into
- * a Data Feed system id. No third-party host is contacted anywhere in the extension.
- * Do not widen this without another decision.
+ * CALLS TO ALERTPAGE, both read-only GETs: /get_systems on ap-portal (agreed 2026-09-02),
+ * which turns a lead's feed string into a Data Feed system id, and /web/dashboard/ on
+ * dispatch (agreed 2026-12-25, ADR-0022), which renews the session after real input.
+ * Nothing else is contacted. Do not widen this without another decision.
  *
  * Why here and not in the content script: a fetch from a content script runs against
  * that page's own origin and CORS would block a cross-origin one. The worker's fetch
@@ -19,7 +19,9 @@
 'use strict';
 
 importScripts('config/data-feed-settings.js');
-importScripts('collector/store.js');   // passive data collector queue + uploader
+importScripts('idle/watch.js');   // inactivity alarm + session refresh
+
+chrome.alarms.clear('apc.tick');   // left by versions that ran the collector
 
 var DF = globalThis.APA.dataFeed;
 

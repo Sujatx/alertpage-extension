@@ -1,7 +1,9 @@
 """Export a fitted Argus model to `model.json` so the extension can score leads without Python (ADR-0021).
 
+The extension's scorer was removed 2026-12-25 (ADR-0024); it is in git history (6fc283a).
+
 `score_with_spec` is the written scoring spec as Python code: the JavaScript scorer must give the same numbers.
-Tests prove it equals scikit-learn; the JavaScript test (tests/run-tests.js) proves the extension equals it.
+Tests prove it equals scikit-learn; the removed JavaScript test proved the extension equalled it.
 
     uv run python -m leadml.export --fixture   # synthetic model + cases for tests/fixtures (committed)
     uv run python -m leadml.export             # real model from the latest snapshot -> ml/export/ (local only)
